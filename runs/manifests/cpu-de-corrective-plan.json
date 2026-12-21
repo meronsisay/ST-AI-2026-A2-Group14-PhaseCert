@@ -1,0 +1,399 @@
+{
+  "frozen_at": "2026-12-13T08:13:59.139432+00:00",
+  "plan": {
+    "working_set_cap_bytes": 1600000000,
+    "deadline": "2026-12-13T19:03:53+03:00",
+    "native_baseline_manifest_sha256": "a0dbe90f3b7be8e9b9c6b7b6a48b1f9b0cda2fe34aaed836c9038ad7b9e3a941",
+    "signed_sha256": "8fb75a861e15f2d2c9bfc48f765ba08a6e8b330aade88dd48f02e277fe21b76e",
+    "sources": {
+      "runs/manifests/cpu-ram-pilot.json": "a0dbe90f3b7be8e9b9c6b7b6a48b1f9b0cda2fe34aaed836c9038ad7b9e3a941",
+      "runs/manifests/cpu-calibration-draw.json": "5274a39afa2f355126c11a2f7a019d34b1be8ea6aad2dab98e59c58f0d6ecf16",
+      "runs/manifests/cpu-de-study-3-seed-2026121202.json": "e911016c436c6e4d4bb96e1f9879b6e7c6e4247b291744392497843c67deffb9",
+      "runs/manifests/cpu-de-study-3-seed-2026121203.json": "f15c4baaef9a0ec651d48f908f0a7739cfddd8f7dd693ff14117d7ba8fd7486d"
+    },
+    "training_proxy": {
+      "definition": "encoded GGUF bytes plus median fixed-prefix uniform pilot overhead",
+      "overhead_bytes": 190827488,
+      "residuals": {
+        "q4_k": 190827488,
+        "q5_k": 194333664,
+        "q8_0": 190290912
+      },
+      "receipt_ids": {
+        "q4_k": "runs/raw/cpu-ram-pilot/commands/000005.json",
+        "q5_k": "runs/raw/cpu-ram-pilot/commands/000003.json",
+        "q8_0": "runs/raw/cpu-ram-pilot/commands/000006.json"
+      }
+    },
+    "ablation": {
+      "optimizer_seeds": [
+        1,
+        2,
+        3
+      ],
+      "lambda": 0.64,
+      "development_sensitivity": [
+        {
+          "lambda": 0.01,
+          "chosen_map": "26d7f57accbb9f8164c2b64c5e92b3455336ce278263ecdda274247c34137d0b",
+          "estimated_peak_bytes": 2006031360,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1837869088,
+              "objective": 9225037,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1792538656,
+              "objective": 9230273,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1815203872,
+              "objective": 9197882,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.02,
+          "chosen_map": "44b1073bf922a72e2d7c94335c5b7e5dbf0413024d74d4d592c831db8cd2d879",
+          "estimated_peak_bytes": 1897823232,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1713210400,
+              "objective": 16575266,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1706995744,
+              "objective": 16111912,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1678115872,
+              "objective": 16883630,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.04,
+          "chosen_map": "351422c514e5e4989ee94fbdb920179fe6725e1157693d279865d8f86b0f5b86",
+          "estimated_peak_bytes": 1798754304,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1619259424,
+              "objective": 26433713,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1579046944,
+              "objective": 26216211,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1607926816,
+              "objective": 26166150,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.08,
+          "chosen_map": "a85af795b8d024d5352fb696c78b823009f3c196b22500eb81ea7d3e73921389",
+          "estimated_peak_bytes": 1661300736,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1470473248,
+              "objective": 36126312,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1472301088,
+              "objective": 37206733,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1464624160,
+              "objective": 37364040,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.16,
+          "chosen_map": "f769347fb20e971909028772ca95d2f2a686c72bf5cf5df75a74b62f2dcd99ca",
+          "estimated_peak_bytes": 1608293376,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1411616800,
+              "objective": 37677144,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1405402144,
+              "objective": 39034085,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1417465888,
+              "objective": 36644824,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.32,
+          "chosen_map": "170b67f7812f665a85b0ceec4df4db381c7b15693396327b00fd7e6536a2b801",
+          "estimated_peak_bytes": 1602078720,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1411251232,
+              "objective": 36903276,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1399553056,
+              "objective": 38403544,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1405767712,
+              "objective": 42528711,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 0.64,
+          "chosen_map": "b0bf70ee3a690bed238b6f2f99d3805aaef6ef840ef76bea2ea7879bbad82124",
+          "estimated_peak_bytes": 1596595200,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1405402144,
+              "objective": 42622841,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1411982368,
+              "objective": 41239228,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1405767712,
+              "objective": 38761165,
+              "mixed": true
+            }
+          ]
+        },
+        {
+          "lambda": 1.28,
+          "chosen_map": "88735d37346e8fe1e55ca7be1bc2e16c28767c70f5345852f71babdda471c0a8",
+          "estimated_peak_bytes": 1590380544,
+          "variants": [
+            {
+              "seed": 1,
+              "bytes": 1386758176,
+              "objective": 44809287,
+              "mixed": true
+            },
+            {
+              "seed": 2,
+              "bytes": 1405402144,
+              "objective": 42854933,
+              "mixed": true
+            },
+            {
+              "seed": 3,
+              "bytes": 1399553056,
+              "objective": 40157125,
+              "mixed": true
+            }
+          ]
+        }
+      ],
+      "selection": "first grid value whose soft-score winning mixed development proposal predicts a fit",
+      "hard_file_caps": [
+        1409172512,
+        1375618080,
+        1342063648
+      ],
+      "soft_rule": "minimize J plus penalty, propose one mixed winner by penalized fitness, no verification visit",
+      "hard_rule": "same J and DE mechanics with encoded repair, first verified mixed fit in descending budget order",
+      "final_order": {
+        "2026121201": [
+          "penalty_only",
+          "hard_verified"
+        ],
+        "2026121202": [
+          "hard_verified",
+          "penalty_only"
+        ],
+        "2026121203": [
+          "penalty_only",
+          "hard_verified"
+        ]
+      },
+      "final_repetitions": 2,
+      "fitness_evaluations_per_arm_per_draw": 9696,
+      "population": 32,
+      "generations": 100,
+      "crossover": 0.7,
+      "adaptive_mutation_range": [
+        0.35,
+        0.85
+      ],
+      "tie_policy": "signed-rank omits exact zero differences; memory footprint margin 5 MB is descriptive"
+    },
+    "matched": {
+      "order": [
+        {
+          "seed": 2026121201,
+          "method": "phasecert_de",
+          "position": 1,
+          "visit": "match-2026121201-1-phasecert_de"
+        },
+        {
+          "seed": 2026121201,
+          "method": "activation",
+          "position": 2,
+          "visit": "match-2026121201-2-activation"
+        },
+        {
+          "seed": 2026121201,
+          "method": "activation",
+          "position": 3,
+          "visit": "match-2026121201-3-activation"
+        },
+        {
+          "seed": 2026121201,
+          "method": "phasecert_de",
+          "position": 4,
+          "visit": "match-2026121201-4-phasecert_de"
+        },
+        {
+          "seed": 2026121202,
+          "method": "activation",
+          "position": 1,
+          "visit": "match-2026121202-1-activation"
+        },
+        {
+          "seed": 2026121202,
+          "method": "phasecert_de",
+          "position": 2,
+          "visit": "match-2026121202-2-phasecert_de"
+        },
+        {
+          "seed": 2026121202,
+          "method": "phasecert_de",
+          "position": 3,
+          "visit": "match-2026121202-3-phasecert_de"
+        },
+        {
+          "seed": 2026121202,
+          "method": "activation",
+          "position": 4,
+          "visit": "match-2026121202-4-activation"
+        },
+        {
+          "seed": 2026121203,
+          "method": "phasecert_de",
+          "position": 1,
+          "visit": "match-2026121203-1-phasecert_de"
+        },
+        {
+          "seed": 2026121203,
+          "method": "activation",
+          "position": 2,
+          "visit": "match-2026121203-2-activation"
+        },
+        {
+          "seed": 2026121203,
+          "method": "activation",
+          "position": 3,
+          "visit": "match-2026121203-3-activation"
+        },
+        {
+          "seed": 2026121203,
+          "method": "phasecert_de",
+          "position": 4,
+          "visit": "match-2026121203-4-phasecert_de"
+        },
+        {
+          "seed": null,
+          "method": "fp16",
+          "position": 1,
+          "visit": "fixed-1-fp16"
+        },
+        {
+          "seed": null,
+          "method": "q8_0",
+          "position": 2,
+          "visit": "fixed-2-q8_0"
+        },
+        {
+          "seed": null,
+          "method": "q4_k",
+          "position": 3,
+          "visit": "fixed-3-q4_k"
+        },
+        {
+          "seed": null,
+          "method": "q5_k",
+          "position": 4,
+          "visit": "fixed-4-q5_k"
+        },
+        {
+          "seed": null,
+          "method": "q5_k",
+          "position": 5,
+          "visit": "fixed-5-q5_k"
+        },
+        {
+          "seed": null,
+          "method": "q4_k",
+          "position": 6,
+          "visit": "fixed-6-q4_k"
+        },
+        {
+          "seed": null,
+          "method": "q8_0",
+          "position": 7,
+          "visit": "fixed-7-q8_0"
+        },
+        {
+          "seed": null,
+          "method": "fp16",
+          "position": 8,
+          "visit": "fixed-8-fp16"
+        }
+      ],
+      "same_draw_abs_mean_peak_tolerance_bytes": 5000000,
+      "basis": "rounded above the approximately 4 MB spread of fixed-prefix native proxy overheads",
+      "technical_repetitions_per_method": 2,
+      "interpretation": "descriptive close footprint only if both pass all visits and paired mean peaks differ by <= 5 MB"
+    }
+  }
+}

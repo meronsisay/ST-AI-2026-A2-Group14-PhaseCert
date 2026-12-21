@@ -1,0 +1,474 @@
+{
+  "threads": 8,
+  "formats": [
+    "q4_k",
+    "q5_k",
+    "q6_k",
+    "q8_0"
+  ],
+  "packing": {
+    "base_type": "Q4_K_M",
+    "base_format": "q4_k",
+    "pure": true,
+    "token_embedding_type": "q8_0",
+    "output_tensor_type": "q8_0"
+  },
+  "matrix_types": [
+    "attn_q",
+    "attn_k",
+    "attn_v",
+    "attn_output",
+    "ffn_gate",
+    "ffn_up",
+    "ffn_down"
+  ],
+  "depth_groups": 4,
+  "workloads": {
+    "prompts": [
+      128,
+      1024
+    ],
+    "n_gen": 64,
+    "reps": 10,
+    "warmup": 2
+  },
+  "quality": {
+    "context": 512,
+    "train_chunks": 20,
+    "test_chunks": 20,
+    "repo": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "subset": "wikitext-2-raw-v1",
+    "train": {
+      "parquet": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "path": "data/wiki.train.raw",
+      "sha256": "fc1dd2874bf42e945db9bd38e856ae18010f5c088e7446c706c5ba2f39310ee3"
+    },
+    "test": {
+      "parquet": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "path": "data/wiki.test.raw",
+      "sha256": "bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a"
+    }
+  },
+  "limits": {
+    "memory_bytes": null,
+    "ttft_ms": null,
+    "tpot_ms": null
+  },
+  "runtime": {
+    "path": "tools/llama.cpp/b12900",
+    "build": "b12900",
+    "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip",
+    "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc"
+  },
+  "model": {
+    "path": "models/qwen2.5-1.5b-instruct-fp16.gguf",
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+    "metadata": {
+      "architecture": "qwen2",
+      "block_count": 28,
+      "context_length": 8192,
+      "embedding_length": 1536,
+      "feed_forward_length": 8960,
+      "attention_head_count": 12,
+      "attention_head_count_kv": 2
+    }
+  },
+  "units": {
+    "blk.0": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        0
+      ]
+    },
+    "blk.1": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        1
+      ]
+    },
+    "blk.2": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        2
+      ]
+    },
+    "blk.3": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        3
+      ]
+    },
+    "blk.4": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        4
+      ]
+    },
+    "blk.5": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        5
+      ]
+    },
+    "blk.6": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        6
+      ]
+    },
+    "blk.7": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        7
+      ]
+    },
+    "blk.8": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        8
+      ]
+    },
+    "blk.9": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        9
+      ]
+    },
+    "blk.10": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        10
+      ]
+    },
+    "blk.11": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        11
+      ]
+    },
+    "blk.12": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        12
+      ]
+    },
+    "blk.13": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        13
+      ]
+    },
+    "blk.14": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        14
+      ]
+    },
+    "blk.15": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        15
+      ]
+    },
+    "blk.16": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        16
+      ]
+    },
+    "blk.17": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        17
+      ]
+    },
+    "blk.18": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        18
+      ]
+    },
+    "blk.19": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        19
+      ]
+    },
+    "blk.20": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        20
+      ]
+    },
+    "blk.21": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        21
+      ]
+    },
+    "blk.22": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        22
+      ]
+    },
+    "blk.23": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        23
+      ]
+    },
+    "blk.24": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        24
+      ]
+    },
+    "blk.25": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        25
+      ]
+    },
+    "blk.26": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        26
+      ]
+    },
+    "blk.27": {
+      "matrices": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "layers": [
+        27
+      ]
+    }
+  },
+  "allocation_mode": "blocks"
+}
