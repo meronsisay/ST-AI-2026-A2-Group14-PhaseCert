@@ -1,0 +1,4859 @@
+{
+  "started_at": "2026-12-01T17:48:30.134390+00:00",
+  "invocation": [
+    "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\src\\phasecert\\m1.py",
+    "--pack-only"
+  ],
+  "config": {
+    "threads": 8,
+    "formats": [
+      "q4_k",
+      "q5_k",
+      "q6_k",
+      "q8_0"
+    ],
+    "packing": {
+      "base_type": "Q4_K_M",
+      "base_format": "q4_k",
+      "pure": true,
+      "token_embedding_type": "q8_0",
+      "output_tensor_type": "q8_0"
+    },
+    "matrix_types": [
+      "attn_q",
+      "attn_k",
+      "attn_v",
+      "attn_output",
+      "ffn_gate",
+      "ffn_up",
+      "ffn_down"
+    ],
+    "depth_groups": 4,
+    "workloads": {
+      "prompts": [
+        128,
+        1024
+      ],
+      "n_gen": 64,
+      "reps": 10,
+      "warmup": 2
+    },
+    "quality": {
+      "context": 512,
+      "train_chunks": 20,
+      "test_chunks": 20,
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "subset": "wikitext-2-raw-v1",
+      "train": {
+        "parquet": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+        "path": "data/wiki.train.raw",
+        "sha256": "fc1dd2874bf42e945db9bd38e856ae18010f5c088e7446c706c5ba2f39310ee3"
+      },
+      "test": {
+        "parquet": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+        "path": "data/wiki.test.raw",
+        "sha256": "bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a"
+      }
+    },
+    "limits": {
+      "memory_bytes": null,
+      "ttft_ms": null,
+      "tpot_ms": null
+    },
+    "runtime": {
+      "path": "tools/llama.cpp/b12900",
+      "build": "b12900",
+      "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip",
+      "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc"
+    },
+    "model": {
+      "path": "models/qwen2.5-1.5b-instruct-fp16.gguf",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+      "metadata": {
+        "architecture": "qwen2",
+        "block_count": 28,
+        "context_length": 8192,
+        "embedding_length": 1536,
+        "feed_forward_length": 8960,
+        "attention_head_count": 12,
+        "attention_head_count_kv": 2
+      }
+    },
+    "units": {
+      "attn_q@g0": {
+        "matrix": "attn_q",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "attn_k@g0": {
+        "matrix": "attn_k",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "attn_v@g0": {
+        "matrix": "attn_v",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "attn_output@g0": {
+        "matrix": "attn_output",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "ffn_gate@g0": {
+        "matrix": "ffn_gate",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "ffn_up@g0": {
+        "matrix": "ffn_up",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "ffn_down@g0": {
+        "matrix": "ffn_down",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "attn_q@g1": {
+        "matrix": "attn_q",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "attn_k@g1": {
+        "matrix": "attn_k",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "attn_v@g1": {
+        "matrix": "attn_v",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "attn_output@g1": {
+        "matrix": "attn_output",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "ffn_gate@g1": {
+        "matrix": "ffn_gate",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "ffn_up@g1": {
+        "matrix": "ffn_up",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "ffn_down@g1": {
+        "matrix": "ffn_down",
+        "layers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "attn_q@g2": {
+        "matrix": "attn_q",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "attn_k@g2": {
+        "matrix": "attn_k",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "attn_v@g2": {
+        "matrix": "attn_v",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "attn_output@g2": {
+        "matrix": "attn_output",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "ffn_gate@g2": {
+        "matrix": "ffn_gate",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "ffn_up@g2": {
+        "matrix": "ffn_up",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "ffn_down@g2": {
+        "matrix": "ffn_down",
+        "layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "attn_q@g3": {
+        "matrix": "attn_q",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "attn_k@g3": {
+        "matrix": "attn_k",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "attn_v@g3": {
+        "matrix": "attn_v",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "attn_output@g3": {
+        "matrix": "attn_output",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "ffn_gate@g3": {
+        "matrix": "ffn_gate",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "ffn_up@g3": {
+        "matrix": "ffn_up",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "ffn_down@g3": {
+        "matrix": "ffn_down",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      }
+    }
+  },
+  "versions": {
+    "python": "3.10.9",
+    "gguf": "0.19.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "psutil": "7.2.2",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1",
+    "huggingface_hub": "2.5.0"
+  },
+  "source_sha256": {
+    "src/phasecert/__init__.py": "d295798079cf0a45f8314c2e5ed1a71400561f642076a3f62cae7e5253ea6fe9",
+    "src/phasecert/bench.py": "1a957b446bd40d1efefb3a324b6cedf764b28817e63960f9d487d988cc0e8f1b",
+    "src/phasecert/certify.py": "3730ca5323259e1890ac2c3d886e7e3c97c0d3bfef29cfb5b5ea8d5010f67a9f",
+    "src/phasecert/config.py": "62e53c06fa7f17942a52678351a443d8e668ebf4784fad1ad4c1f23867e0664e",
+    "src/phasecert/m1.py": "6cc9a83e7e426b7c149bc3dc68b4982c69a96eb534d3ebeb2d33dcc0747b4e41",
+    "src/phasecert/manifest.py": "bc5f4baf13723d6d57b11b79a8b7957c674ec7b102944fd940419db03a690171",
+    "src/phasecert/pack.py": "ce23eeae9ffe8cd89921fb0a29e4224294abc7f6aef905d999bc09dc64f8e4ef",
+    "src/phasecert/quality.py": "d4807e3d1c22a8d24f64795cdebb5e654ac29a3fd41177fb5e8b5fc83d36af94",
+    "src/phasecert/repair.py": "f53a8fe945d1f6673e036176dc2562b8c5c712ed436fc6d92013388ea6aa00d9",
+    "src/phasecert/runtime.py": "e8c0275c36178c54dd96b64c37294168df7d6cae47fccac23185833f93fad643",
+    "src/phasecert/solver.py": "ad7ae5386281fef789fdcf01c59ca9d8f01e5e6bacfb8f8b85d1190381c9c898",
+    "src/validate_config.py": "8e19f8d9e3e72a0e7c8cf9a5f434cb4216bde33450a33a947bfbfa18a65efd2f",
+    "tools/download_ranges.py": "742b35c3dce108b39c7ae2550fb65d7413fa98326151823ae88000f7627c6800",
+    "tools/prepare.py": "55feaa0b6c5b3a08d7533493d710ae46395343fdb3db8632fa2737dc7dd01c39",
+    "requirements.txt": "855adfef029820ed4fba58e56e303f7dce43ca7bb1113cc7ff5e4b60b0fe5fc8"
+  },
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "ram_bytes": 16423702528,
+    "ac_power": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:48:30.244312+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\000-help-quantize.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\000-help-quantize.stderr.txt",
+      "pid": 4980,
+      "exit_code": 1,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:48:30.284912+00:00",
+      "wall_seconds": 0.03695320000042557
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:48:30.286910+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\001-help-perplexity.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\001-help-perplexity.stderr.txt",
+      "pid": 26152,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:48:30.353873+00:00",
+      "wall_seconds": 0.0634223999995811
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:48:30.360434+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\002-help-bench.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\002-help-bench.stderr.txt",
+      "pid": 1772,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:48:30.454547+00:00",
+      "wall_seconds": 0.08822700000018813
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\b9a2e5d10ce94c7582aab0f43f2dcd4d.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:48:37.285174+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\003-quantize-3612cc7e24e8.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\003-quantize-3612cc7e24e8.stderr.txt",
+      "pid": 12628,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:49:12.485084+00:00",
+      "wall_seconds": 35.193597299999965
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_q\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_q\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_q\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_q\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_v\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_v\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_v\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_v\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_down\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_down\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_down\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_down\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_up\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_up\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_up\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_up\\.weight$=q5_k",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\02f48407f38a49cfbeb11524a9f73717.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:49:37.110659+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\004-quantize-8829a43cda4f.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\004-quantize-8829a43cda4f.stderr.txt",
+      "pid": 25756,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:50:07.638487+00:00",
+      "wall_seconds": 30.51995110000007
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_q\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_q\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_q\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_q\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_down\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_down\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_down\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_down\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_gate\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_gate\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_gate\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_gate\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_up\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_up\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_up\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_up\\.weight$=q6_k",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\e7393f28bd8541c0916480e9106c3a72.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:50:29.056615+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\005-quantize-87013bef8ce6.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\005-quantize-87013bef8ce6.stderr.txt",
+      "pid": 25368,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:50:49.114526+00:00",
+      "wall_seconds": 20.05341380000027
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_v\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_v\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_v\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_v\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_up\\.weight$=q8_0",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\388a71b7d5b0453daf954952ead03a4e.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:51:10.632240+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\006-quantize-b9b0239ecfb4.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\006-quantize-b9b0239ecfb4.stderr.txt",
+      "pid": 24812,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:51:21.959400+00:00",
+      "wall_seconds": 11.322259300000042
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_k\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_output\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_q\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_v\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_v\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_down\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_gate\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_up\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_up\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_up\\.weight$=q8_0",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\76bd4808233b4a6b8d81635af3bcbdb2.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:51:42.897601+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\007-quantize-4177c5307723.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\007-quantize-4177c5307723.stderr.txt",
+      "pid": 20408,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:52:02.118263+00:00",
+      "wall_seconds": 19.21665050000047
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--pure",
+        "--token-embedding-type",
+        "q8_0",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_k\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_k\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_output\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.attn_output\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_q\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.attn_q\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.attn_v\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_down\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_gate\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_gate\\.weight$=q5_k",
+        "--tensor-type",
+        "^blk\\.(0|1|2|3|4|5|6)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(7|8|9|10|11|12|13)\\.ffn_up\\.weight$=q8_0",
+        "--tensor-type",
+        "^blk\\.(14|15|16|17|18|19|20)\\.ffn_up\\.weight$=q6_k",
+        "--tensor-type",
+        "^blk\\.(21|22|23|24|25|26|27)\\.ffn_up\\.weight$=q8_0",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\.phasecert-cache\\00189aa297404fd2866389f643b7851e.gguf",
+        "Q4_K_M",
+        "8"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:52:23.677497+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\008-quantize-694fdb378c52.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\008-quantize-694fdb378c52.stderr.txt",
+      "pid": 20268,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:52:42.547776+00:00",
+      "wall_seconds": 18.86731570000029
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:53:07.451099+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\009-help-quantize.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\009-help-quantize.stderr.txt",
+      "pid": 24104,
+      "exit_code": 1,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:53:07.511026+00:00",
+      "wall_seconds": 0.055140299999948184
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:53:07.516028+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\010-help-perplexity.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\010-help-perplexity.stderr.txt",
+      "pid": 6636,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:53:07.567383+00:00",
+      "wall_seconds": 0.046553099999982805
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:53:07.572379+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\011-help-bench.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\011-help-bench.stderr.txt",
+      "pid": 3508,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:53:07.650037+00:00",
+      "wall_seconds": 0.07430110000041168
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "128",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:53:25.269391+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\012-q4_k-pp128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\012-q4_k-pp128.stderr.txt",
+      "pid": 20316,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1835663360,
+      "finished_at": "2026-12-01T17:53:33.898602+00:00",
+      "wall_seconds": 8.62389389999953
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "128",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:53:33.911061+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\013-q4_k-tg64-d128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\013-q4_k-tg64-d128.stderr.txt",
+      "pid": 11536,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1836011520,
+      "finished_at": "2026-12-01T17:54:14.860933+00:00",
+      "wall_seconds": 40.94399209999938
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "1024",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:54:14.868888+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\014-q4_k-pp1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\014-q4_k-pp1024.stderr.txt",
+      "pid": 30836,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1939210240,
+      "finished_at": "2026-12-01T17:55:03.254993+00:00",
+      "wall_seconds": 48.38061529999959
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "1024",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:55:03.260145+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\015-q4_k-tg64-d1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\015-q4_k-tg64-d1024.stderr.txt",
+      "pid": 24768,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1949503488,
+      "finished_at": "2026-12-01T17:59:09.582722+00:00",
+      "wall_seconds": 246.31779939999979
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "128",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:59:09.609091+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\016-q4_k-pp128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\016-q4_k-pp128.stderr.txt",
+      "pid": 13300,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1835532288,
+      "finished_at": "2026-12-01T17:59:17.622102+00:00",
+      "wall_seconds": 8.007212900000013
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "128",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:59:17.631310+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\017-q4_k-tg64-d128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\017-q4_k-tg64-d128.stderr.txt",
+      "pid": 3600,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1836089344,
+      "finished_at": "2026-12-01T17:59:58.664658+00:00",
+      "wall_seconds": 41.02665040000011
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "1024",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:59:58.670155+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\018-q4_k-pp1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\018-q4_k-pp1024.stderr.txt",
+      "pid": 7148,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1942425600,
+      "finished_at": "2026-12-01T18:00:47.520039+00:00",
+      "wall_seconds": 48.84464620000017
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "1024",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:00:47.527040+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\019-q4_k-tg64-d1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\019-q4_k-tg64-d1024.stderr.txt",
+      "pid": 20572,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1949691904,
+      "finished_at": "2026-12-01T18:01:34.006982+00:00",
+      "wall_seconds": 46.47458569999981
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.train.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_train-ea095ef2454b46f48c22550887e87073.kld"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:01:41.884691+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\020-reference-train.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\020-reference-train.stderr.txt",
+      "pid": 4240,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:04:09.203827+00:00",
+      "wall_seconds": 147.3119514
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models\\qwen2.5-1.5b-instruct-fp16.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.test.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_test-b8445cb9531f472eb140c74f04bc3dcb.kld"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:04:18.544896+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\021-reference-test.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\021-reference-test.stderr.txt",
+      "pid": 16564,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:06:40.867009+00:00",
+      "wall_seconds": 142.31431369999973
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.train.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_train.kld",
+        "--kl-divergence"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:06:42.565714+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\022-kl-train-q4_k.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\022-kl-train-q4_k.stderr.txt",
+      "pid": 22764,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:07:34.416927+00:00",
+      "wall_seconds": 51.84307389999958
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:10:07.847851+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\023-help-quantize.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\023-help-quantize.stderr.txt",
+      "pid": 22608,
+      "exit_code": 1,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:10:07.955011+00:00",
+      "wall_seconds": 0.101379700000507
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:10:07.963872+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\024-help-perplexity.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\024-help-perplexity.stderr.txt",
+      "pid": 21612,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:10:08.028611+00:00",
+      "wall_seconds": 0.0562008999995669
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:10:08.035154+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\025-help-bench.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\025-help-bench.stderr.txt",
+      "pid": 24528,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:10:08.126445+00:00",
+      "wall_seconds": 0.08468119999997725
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q5_k.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.train.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_train.kld",
+        "--kl-divergence"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:10:30.086563+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\026-kl-train-q5_k.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\026-kl-train-q5_k.stderr.txt",
+      "pid": 17740,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:11:08.997286+00:00",
+      "wall_seconds": 38.905701300000146
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q6_k.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.train.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_train.kld",
+        "--kl-divergence"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:11:09.027692+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\027-kl-train-q6_k.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\027-kl-train-q6_k.stderr.txt",
+      "pid": 24620,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:11:49.236278+00:00",
+      "wall_seconds": 40.20071410000037
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "-f",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\wiki.train.raw",
+        "-c",
+        "512",
+        "--chunks",
+        "20",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "--kl-divergence-base",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\data\\ref_train.kld",
+        "--kl-divergence"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:11:49.260849+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\028-kl-train-q8_0.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\028-kl-train-q8_0.stderr.txt",
+      "pid": 19248,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T18:13:16.800514+00:00",
+      "wall_seconds": 87.53126340000017
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "-p",
+        "128",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:13:16.833525+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\029-mixed-seed-0-pp128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\029-mixed-seed-0-pp128.stderr.txt",
+      "pid": 24636,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1607327744,
+      "finished_at": "2026-12-01T18:13:26.768374+00:00",
+      "wall_seconds": 9.928013099999589
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "128",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:13:26.781320+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\030-mixed-seed-0-tg64-d128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\030-mixed-seed-0-tg64-d128.stderr.txt",
+      "pid": 15204,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1607778304,
+      "finished_at": "2026-12-01T18:14:14.055759+00:00",
+      "wall_seconds": 47.266952500000116
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "-p",
+        "1024",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:14:14.064759+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\031-mixed-seed-0-pp1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\031-mixed-seed-0-pp1024.stderr.txt",
+      "pid": 24584,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1710940160,
+      "finished_at": "2026-12-01T18:15:15.466132+00:00",
+      "wall_seconds": 61.39329050000015
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "1024",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:15:15.474129+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\032-mixed-seed-0-tg64-d1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\032-mixed-seed-0-tg64-d1024.stderr.txt",
+      "pid": 16620,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1720950784,
+      "finished_at": "2026-12-01T18:16:09.698702+00:00",
+      "wall_seconds": 54.21909809999943
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "-p",
+        "128",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:16:09.732222+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\033-mixed-seed-1-pp128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\033-mixed-seed-1-pp128.stderr.txt",
+      "pid": 29200,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1710223360,
+      "finished_at": "2026-12-01T18:16:20.429613+00:00",
+      "wall_seconds": 10.691238700000213
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "128",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:16:20.436056+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\034-mixed-seed-1-tg64-d128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\034-mixed-seed-1-tg64-d128.stderr.txt",
+      "pid": 15068,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1710903296,
+      "finished_at": "2026-12-01T18:17:07.521610+00:00",
+      "wall_seconds": 47.07981980000022
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "-p",
+        "1024",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:17:07.530131+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\035-mixed-seed-1-pp1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\035-mixed-seed-1-pp1024.stderr.txt",
+      "pid": 13104,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1814437888,
+      "finished_at": "2026-12-01T18:18:16.159132+00:00",
+      "wall_seconds": 68.62179480000032
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "1024",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:18:16.166077+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\036-mixed-seed-1-tg64-d1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\036-mixed-seed-1-tg64-d1024.stderr.txt",
+      "pid": 25076,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1821528064,
+      "finished_at": "2026-12-01T18:19:25.033143+00:00",
+      "wall_seconds": 68.85819909999918
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "-p",
+        "128",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:19:25.069146+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\037-q8_0-pp128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\037-q8_0-pp128.stderr.txt",
+      "pid": 12316,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1753665536,
+      "finished_at": "2026-12-01T18:19:41.284922+00:00",
+      "wall_seconds": 16.206993599999805
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "128",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:19:41.295889+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\038-q8_0-tg64-d128.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\038-q8_0-tg64-d128.stderr.txt",
+      "pid": 3076,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1754083328,
+      "finished_at": "2026-12-01T18:20:50.129345+00:00",
+      "wall_seconds": 68.82531620000009
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "-p",
+        "1024",
+        "-n",
+        "0",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "0",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:20:50.141341+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\039-q8_0-pp1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\039-q8_0-pp1024.stderr.txt",
+      "pid": 17128,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1860251648,
+      "finished_at": "2026-12-01T18:22:44.435043+00:00",
+      "wall_seconds": 114.28257089999988
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "-m",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "-p",
+        "0",
+        "-n",
+        "64",
+        "-t",
+        "8",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "--n-depth",
+        "1024",
+        "--no-warmup",
+        "-r",
+        "12"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T18:22:44.444021+00:00",
+      "stdout": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\040-q8_0-tg64-d1024.stdout.txt",
+      "stderr": "runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\040-q8_0-tg64-d1024.stderr.txt",
+      "pid": 1848,
+      "exit_code": 0,
+      "peak_working_set_bytes": 1867350016,
+      "finished_at": "2026-12-01T18:24:04.766467+00:00",
+      "wall_seconds": 80.31304450000061
+    }
+  ],
+  "steps": {
+    "Runtime help and input hashes": {
+      "started_at": "2026-12-01T17:48:30.241314+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:48:37.270867+00:00",
+      "wall_seconds": 7.029735099999925
+    },
+    "Pack q4_k": {
+      "started_at": "2026-12-01T17:48:37.275874+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:49:37.094977+00:00",
+      "wall_seconds": 59.818288600000415
+    },
+    "Pack q5_k": {
+      "started_at": "2026-12-01T17:49:37.101788+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:50:29.047614+00:00",
+      "wall_seconds": 51.945729400000346
+    },
+    "Pack q6_k": {
+      "started_at": "2026-12-01T17:50:29.051615+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:51:10.619894+00:00",
+      "wall_seconds": 41.568405499999244
+    },
+    "Pack q8_0": {
+      "started_at": "2026-12-01T17:51:10.625125+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:51:42.885421+00:00",
+      "wall_seconds": 32.26107989999946
+    },
+    "Pack mixed-seed-0": {
+      "started_at": "2026-12-01T17:51:42.890276+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:52:23.665497+00:00",
+      "wall_seconds": 40.775242900000194
+    },
+    "Pack mixed-seed-1": {
+      "started_at": "2026-12-01T17:52:23.671498+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:53:02.823470+00:00",
+      "wall_seconds": 39.15261340000052
+    },
+    "Recheck runtime, input and pack hashes": {
+      "started_at": "2026-12-01T17:53:07.445892+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:53:25.255149+00:00",
+      "wall_seconds": 17.809401100000287
+    },
+    "Benchmark q4_k attempt 1": {
+      "started_at": "2026-12-01T17:53:25.260148+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T17:59:09.596719+00:00",
+      "wall_seconds": 344.3359873999998
+    },
+    "Benchmark q4_k attempt 2": {
+      "started_at": "2026-12-01T17:59:09.601880+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:01:34.019411+00:00",
+      "wall_seconds": 144.4176477000001
+    },
+    "Build train reference": {
+      "started_at": "2026-12-01T18:01:34.030548+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:04:10.917992+00:00",
+      "wall_seconds": 156.88757009999972
+    },
+    "Build test reference": {
+      "started_at": "2026-12-01T18:04:10.927340+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:06:42.553391+00:00",
+      "wall_seconds": 151.62573090000024
+    },
+    "TRAIN KL q4_k": {
+      "started_at": "2026-12-01T18:06:42.558391+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:07:34.416927+00:00",
+      "wall_seconds": 51.858536,
+      "recovered_from": "successful command and saved KL parser result"
+    },
+    "Recheck runtime, input and pack hashes (continuation 2)": {
+      "started_at": "2026-12-01T18:10:07.839516+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:10:25.895728+00:00",
+      "wall_seconds": 18.05614120000064
+    },
+    "TRAIN KL q5_k": {
+      "started_at": "2026-12-01T18:10:30.079563+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:11:09.014681+00:00",
+      "wall_seconds": 38.9357815000003
+    },
+    "TRAIN KL q6_k": {
+      "started_at": "2026-12-01T18:11:09.020688+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:11:49.247722+00:00",
+      "wall_seconds": 40.22748700000011
+    },
+    "TRAIN KL q8_0": {
+      "started_at": "2026-12-01T18:11:49.253721+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:13:16.812512+00:00",
+      "wall_seconds": 87.55904310000005
+    },
+    "Benchmark mixed-seed-0": {
+      "started_at": "2026-12-01T18:13:16.824257+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:16:09.716713+00:00",
+      "wall_seconds": 172.89258419999987
+    },
+    "Benchmark mixed-seed-1": {
+      "started_at": "2026-12-01T18:16:09.722712+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:19:25.052144+00:00",
+      "wall_seconds": 195.32880589999968
+    },
+    "Benchmark q8_0": {
+      "started_at": "2026-12-01T18:19:25.060147+00:00",
+      "status": "complete",
+      "finished_at": "2026-12-01T18:24:04.787465+00:00",
+      "wall_seconds": 279.7266233
+    }
+  },
+  "updated_at": "2026-12-01T18:25:31.207525+00:00",
+  "status": "complete",
+  "gates": {
+    "runtime_flags": {
+      "status": "pass",
+      "detail": "3/3 required flags. Depth option --n-depth"
+    },
+    "tensor_types": {
+      "status": "pass",
+      "detail": "0 mismatches in 6 packs"
+    },
+    "q4_latency_cv": {
+      "status": "pass",
+      "detail": "attempt 1 max CV 268.436%, attempt 2 max CV 3.944%"
+    },
+    "train_kl_order": {
+      "status": "pass",
+      "detail": "q4_k 0.037073, q5_k 0.011023, q6_k 0.004471, q8_0 0.001550"
+    }
+  },
+  "foundation": {
+    "packing": {
+      "q4_k": {
+        "unit_bytes": {
+          "attn_q@g0": 9289728,
+          "attn_k@g0": 1548288,
+          "attn_v@g0": 1548288,
+          "attn_output@g0": 9289728,
+          "ffn_gate@g0": 54190080,
+          "ffn_up@g0": 54190080,
+          "ffn_down@g0": 54190080,
+          "attn_q@g1": 9289728,
+          "attn_k@g1": 1548288,
+          "attn_v@g1": 1548288,
+          "attn_output@g1": 9289728,
+          "ffn_gate@g1": 54190080,
+          "ffn_up@g1": 54190080,
+          "ffn_down@g1": 54190080,
+          "attn_q@g2": 9289728,
+          "attn_k@g2": 1548288,
+          "attn_v@g2": 1548288,
+          "attn_output@g2": 9289728,
+          "ffn_gate@g2": 54190080,
+          "ffn_up@g2": 54190080,
+          "ffn_down@g2": 54190080,
+          "attn_q@g3": 9289728,
+          "attn_k@g3": 1548288,
+          "attn_v@g3": 1548288,
+          "attn_output@g3": 9289728,
+          "ffn_gate@g3": 54190080,
+          "ffn_up@g3": 54190080,
+          "ffn_down@g3": 54190080
+        },
+        "total_file_bytes": 1239434272,
+        "tensor_bytes": 1233483776,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q4_K": 196,
+          "Q8_0": 2
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q4_K": 196,
+          "Q8_0": 2
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "sha256": "2e39c294d50b62d4e94b0a55035b9c731b1ec055e4e77b234960d3bfbae03820",
+        "map_sha256": "3612cc7e24e8f0c2656dfe709287c66330d5d543570bdec347410e487e470fbb",
+        "cache_hit": false
+      },
+      "q5_k": {
+        "unit_bytes": {
+          "attn_q@g0": 11354112,
+          "attn_k@g0": 1892352,
+          "attn_v@g0": 1892352,
+          "attn_output@g0": 11354112,
+          "ffn_gate@g0": 66232320,
+          "ffn_up@g0": 66232320,
+          "ffn_down@g0": 66232320,
+          "attn_q@g1": 11354112,
+          "attn_k@g1": 1892352,
+          "attn_v@g1": 1892352,
+          "attn_output@g1": 11354112,
+          "ffn_gate@g1": 66232320,
+          "ffn_up@g1": 66232320,
+          "ffn_down@g1": 66232320,
+          "attn_q@g2": 11354112,
+          "attn_k@g2": 1892352,
+          "attn_v@g2": 1892352,
+          "attn_output@g2": 11354112,
+          "ffn_gate@g2": 66232320,
+          "ffn_up@g2": 66232320,
+          "ffn_down@g2": 66232320,
+          "attn_q@g3": 11354112,
+          "attn_k@g3": 1892352,
+          "attn_v@g3": 1892352,
+          "attn_output@g3": 11354112,
+          "ffn_gate@g3": 66232320,
+          "ffn_up@g3": 66232320,
+          "ffn_down@g3": 66232320
+        },
+        "total_file_bytes": 1403208736,
+        "tensor_bytes": 1397258240,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q5_K": 196,
+          "Q8_0": 2
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q5_K": 196,
+          "Q8_0": 2
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q5_k.gguf",
+        "sha256": "f69942550afb2ea5ac0fd5d1da71852db55d39a10a939177b5555e5ab0e53d38",
+        "map_sha256": "8829a43cda4f1ca2b6ea5f6a1e9a384fedeafbace1021a8304d00fb6394003b3",
+        "cache_hit": false
+      },
+      "q6_k": {
+        "unit_bytes": {
+          "attn_q@g0": 13547520,
+          "attn_k@g0": 2257920,
+          "attn_v@g0": 2257920,
+          "attn_output@g0": 13547520,
+          "ffn_gate@g0": 79027200,
+          "ffn_up@g0": 79027200,
+          "ffn_down@g0": 79027200,
+          "attn_q@g1": 13547520,
+          "attn_k@g1": 2257920,
+          "attn_v@g1": 2257920,
+          "attn_output@g1": 13547520,
+          "ffn_gate@g1": 79027200,
+          "ffn_up@g1": 79027200,
+          "ffn_down@g1": 79027200,
+          "attn_q@g2": 13547520,
+          "attn_k@g2": 2257920,
+          "attn_v@g2": 2257920,
+          "attn_output@g2": 13547520,
+          "ffn_gate@g2": 79027200,
+          "ffn_up@g2": 79027200,
+          "ffn_down@g2": 79027200,
+          "attn_q@g3": 13547520,
+          "attn_k@g3": 2257920,
+          "attn_v@g3": 2257920,
+          "attn_output@g3": 13547520,
+          "ffn_gate@g3": 79027200,
+          "ffn_up@g3": 79027200,
+          "ffn_down@g3": 79027200
+        },
+        "total_file_bytes": 1577219104,
+        "tensor_bytes": 1571268608,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q6_K": 196,
+          "Q8_0": 2
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q6_K": 196,
+          "Q8_0": 2
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q6_k.gguf",
+        "sha256": "28d45bfe148892cb3740768fe745b5acb99670b215bcf6019994ff1bc638b022",
+        "map_sha256": "87013bef8ce61019aad35831c1ce3c5a27dc9d1099bdfe042127d9433afbf5fd",
+        "cache_hit": false
+      },
+      "q8_0": {
+        "unit_bytes": {
+          "attn_q@g0": 17547264,
+          "attn_k@g0": 2924544,
+          "attn_v@g0": 2924544,
+          "attn_output@g0": 17547264,
+          "ffn_gate@g0": 102359040,
+          "ffn_up@g0": 102359040,
+          "ffn_down@g0": 102359040,
+          "attn_q@g1": 17547264,
+          "attn_k@g1": 2924544,
+          "attn_v@g1": 2924544,
+          "attn_output@g1": 17547264,
+          "ffn_gate@g1": 102359040,
+          "ffn_up@g1": 102359040,
+          "ffn_down@g1": 102359040,
+          "attn_q@g2": 17547264,
+          "attn_k@g2": 2924544,
+          "attn_v@g2": 2924544,
+          "attn_output@g2": 17547264,
+          "ffn_gate@g2": 102359040,
+          "ffn_up@g2": 102359040,
+          "ffn_down@g2": 102359040,
+          "attn_q@g3": 17547264,
+          "attn_k@g3": 2924544,
+          "attn_v@g3": 2924544,
+          "attn_output@g3": 17547264,
+          "ffn_gate@g3": 102359040,
+          "ffn_up@g3": 102359040,
+          "ffn_down@g3": 102359040
+        },
+        "total_file_bytes": 1894532128,
+        "tensor_bytes": 1888581632,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q8_0": 198
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q8_0": 198
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "sha256": "638c616e65580140670a5ee88d09e4c4adce3e67cf7d11e4090a91f2657a0a39",
+        "map_sha256": "b9b0239ecfb4fb8b01f56d1e4bb0a917622e20cbc6ae4a59de135eef6dc6309d",
+        "cache_hit": false
+      },
+      "mixed-seed-0": {
+        "unit_bytes": {
+          "attn_q@g0": 17547264,
+          "attn_k@g0": 2924544,
+          "attn_v@g0": 1548288,
+          "attn_output@g0": 13547520,
+          "ffn_gate@g0": 102359040,
+          "ffn_up@g0": 102359040,
+          "ffn_down@g0": 79027200,
+          "attn_q@g1": 17547264,
+          "attn_k@g1": 2257920,
+          "attn_v@g1": 1892352,
+          "attn_output@g1": 11354112,
+          "ffn_gate@g1": 79027200,
+          "ffn_up@g1": 66232320,
+          "ffn_down@g1": 54190080,
+          "attn_q@g2": 13547520,
+          "attn_k@g2": 1892352,
+          "attn_v@g2": 2257920,
+          "attn_output@g2": 9289728,
+          "ffn_gate@g2": 54190080,
+          "ffn_up@g2": 79027200,
+          "ffn_down@g2": 102359040,
+          "attn_q@g3": 9289728,
+          "attn_k@g3": 2257920,
+          "attn_v@g3": 2924544,
+          "attn_output@g3": 13547520,
+          "ffn_gate@g3": 66232320,
+          "ffn_up@g3": 102359040,
+          "ffn_down@g3": 102359040
+        },
+        "total_file_bytes": 1615797280,
+        "tensor_bytes": 1609846784,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q4_K": 35,
+          "Q5_K": 35,
+          "Q6_K": 63,
+          "Q8_0": 65
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q4_K": 35,
+          "Q5_K": 35,
+          "Q6_K": 63,
+          "Q8_0": 65
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "sha256": "61eec66099169fc5056ad898cb909838d292465c276a215f3dd1f8018c0d611c",
+        "map_sha256": "4177c5307723ba69c3933d2493892c6eb3ef8d3cd8018301024e7b0764571f46",
+        "cache_hit": false
+      },
+      "mixed-seed-1": {
+        "unit_bytes": {
+          "attn_q@g0": 11354112,
+          "attn_k@g0": 1548288,
+          "attn_v@g0": 2257920,
+          "attn_output@g0": 9289728,
+          "ffn_gate@g0": 102359040,
+          "ffn_up@g0": 102359040,
+          "ffn_down@g0": 102359040,
+          "attn_q@g1": 17547264,
+          "attn_k@g1": 1892352,
+          "attn_v@g1": 1548288,
+          "attn_output@g1": 17547264,
+          "ffn_gate@g1": 54190080,
+          "ffn_up@g1": 102359040,
+          "ffn_down@g1": 102359040,
+          "attn_q@g2": 9289728,
+          "attn_k@g2": 2924544,
+          "attn_v@g2": 2257920,
+          "attn_output@g2": 11354112,
+          "ffn_gate@g2": 54190080,
+          "ffn_up@g2": 79027200,
+          "ffn_down@g2": 54190080,
+          "attn_q@g3": 9289728,
+          "attn_k@g3": 1548288,
+          "attn_v@g3": 1548288,
+          "attn_output@g3": 17547264,
+          "ffn_gate@g3": 66232320,
+          "ffn_up@g3": 102359040,
+          "ffn_down@g3": 54190080
+        },
+        "total_file_bytes": 1597368352,
+        "tensor_bytes": 1591417856,
+        "weight_type_counts": {
+          "F32": 57,
+          "Q4_K": 77,
+          "Q5_K": 28,
+          "Q6_K": 21,
+          "Q8_0": 72
+        },
+        "tensor_type_counts": {
+          "F32": 141,
+          "Q4_K": 77,
+          "Q5_K": 28,
+          "Q6_K": 21,
+          "Q8_0": 72
+        },
+        "output_weight_present": true,
+        "mismatches": [],
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "sha256": "f1e81045868d297f80e97d82a6e89d0ffcdfedc443c4575448a87d69a9a18259",
+        "map_sha256": "694fdb378c5217b80322bbffe94dd195b0ad56e96cbcad295436817719ed3759",
+        "cache_hit": false
+      }
+    },
+    "benchmarks": [
+      {
+        "label": "q4_k",
+        "attempt": 1,
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "reps": 10,
+        "warmup": 2,
+        "threads": 8,
+        "n_gen": 64,
+        "depth_option": "--n-depth",
+        "workloads": {
+          "128": {
+            "depth": 128,
+            "ttft": {
+              "samples_ms": [
+                499.3263,
+                498.0341,
+                498.2473,
+                487.3595,
+                505.1055,
+                514.5204,
+                509.6322,
+                508.5874,
+                496.8129,
+                481.3274
+              ],
+              "mean_ms": 499.8953,
+              "sd_ms": 10.161570691799783,
+              "cv": 0.020327397940728353,
+              "upper95_ms": 505.78577156922347,
+              "warmup_samples_ms": [
+                605.8693,
+                499.7213
+              ],
+              "peak_bytes": 1835663360
+            },
+            "tpot": {
+              "samples_ms": [
+                49.4019625,
+                49.7253859375,
+                50.81815,
+                50.1361078125,
+                49.930771875,
+                50.467653125,
+                49.842140625,
+                50.3630671875,
+                49.9642046875,
+                49.6605796875
+              ],
+              "mean_ms": 50.03100234375,
+              "sd_ms": 0.4226979269637429,
+              "cv": 0.008448719936880246,
+              "upper95_ms": 50.27603238848107,
+              "warmup_samples_ms": [
+                49.7132703125,
+                49.4223625
+              ],
+              "peak_bytes": 1836011520
+            },
+            "peak_bytes": 1836011520
+          },
+          "1024": {
+            "depth": 1024,
+            "ttft": {
+              "samples_ms": [
+                3934.5468,
+                3856.1623,
+                3902.2019,
+                3897.5537,
+                3905.9891,
+                3876.0274,
+                3887.8165,
+                3909.4516,
+                3939.6483,
+                3885.4304
+              ],
+              "mean_ms": 3899.4827999999998,
+              "sd_ms": 25.28936830163131,
+              "cv": 0.006485313463013944,
+              "upper95_ms": 3914.142571555257,
+              "warmup_samples_ms": [
+                4033.8653,
+                3881.4975
+              ],
+              "peak_bytes": 1939210240
+            },
+            "tpot": {
+              "samples_ms": [
+                53.0680796875,
+                53.23570625,
+                53.3085609375,
+                54.95686875,
+                53.74320625,
+                52.44760625,
+                52.3329875,
+                3156.1624171875,
+                65.20823125,
+                58.600684375
+              ],
+              "mean_ms": 365.30643484375,
+              "sd_ms": 980.614863276554,
+              "cv": 2.6843624139716717,
+              "upper95_ms": 933.7504429290209,
+              "warmup_samples_ms": [
+                53.9996578125,
+                53.178746875
+              ],
+              "peak_bytes": 1949503488
+            },
+            "peak_bytes": 1949503488
+          }
+        },
+        "runtime_version": {
+          "build_commit": "441d04598",
+          "build_number": 12900
+        },
+        "peak_bytes": 1949503488
+      },
+      {
+        "label": "q4_k",
+        "attempt": 2,
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "reps": 10,
+        "warmup": 2,
+        "threads": 8,
+        "n_gen": 64,
+        "depth_option": "--n-depth",
+        "workloads": {
+          "128": {
+            "depth": 128,
+            "ttft": {
+              "samples_ms": [
+                541.2969,
+                550.105,
+                492.3271,
+                496.1641,
+                492.6339,
+                509.1007,
+                502.7085,
+                520.7381,
+                524.2662,
+                526.2822
+              ],
+              "mean_ms": 515.56227,
+              "sd_ms": 20.335462880672836,
+              "cv": 0.03944327206231138,
+              "upper95_ms": 527.3503556787492,
+              "warmup_samples_ms": [
+                631.7641,
+                493.1614
+              ],
+              "peak_bytes": 1835532288
+            },
+            "tpot": {
+              "samples_ms": [
+                49.864196875,
+                51.0625671875,
+                50.238578125,
+                50.0398796875,
+                50.041890625,
+                50.0633015625,
+                49.51168125,
+                49.899721875,
+                50.1766234375,
+                50.2955984375
+              ],
+              "mean_ms": 50.11940390625,
+              "sd_ms": 0.39948238603877817,
+              "cv": 0.007970613273574106,
+              "upper95_ms": 50.35097633818377,
+              "warmup_samples_ms": [
+                50.8129875,
+                50.3660359375
+              ],
+              "peak_bytes": 1836089344
+            },
+            "peak_bytes": 1836089344
+          },
+          "1024": {
+            "depth": 1024,
+            "ttft": {
+              "samples_ms": [
+                3943.7966,
+                3895.2853,
+                3848.603,
+                3954.3059,
+                4020.4684,
+                3922.1819,
+                3913.9124,
+                3992.3585,
+                3936.5928,
+                3924.7797
+              ],
+              "mean_ms": 3935.22845,
+              "sd_ms": 48.07644616597033,
+              "cv": 0.012216939061306678,
+              "upper95_ms": 3963.0974623681846,
+              "warmup_samples_ms": [
+                4082.1954,
+                3912.367
+              ],
+              "peak_bytes": 1942425600
+            },
+            "tpot": {
+              "samples_ms": [
+                53.68954375,
+                53.3441734375,
+                53.324446875,
+                53.539028125,
+                52.9472703125,
+                53.3259984375,
+                53.2523671875,
+                52.9055421875,
+                53.2067765625,
+                53.640121875
+              ],
+              "mean_ms": 53.317526875,
+              "sd_ms": 0.261552906806065,
+              "cv": 0.004905570872018527,
+              "upper95_ms": 53.469144179855455,
+              "warmup_samples_ms": [
+                53.670284375,
+                53.3147046875
+              ],
+              "peak_bytes": 1949691904
+            },
+            "peak_bytes": 1949691904
+          }
+        },
+        "runtime_version": {
+          "build_commit": "441d04598",
+          "build_number": 12900
+        },
+        "peak_bytes": 1949691904
+      },
+      {
+        "label": "mixed-seed-0",
+        "attempt": 1,
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+        "reps": 10,
+        "warmup": 2,
+        "threads": 8,
+        "n_gen": 64,
+        "depth_option": "--n-depth",
+        "workloads": {
+          "128": {
+            "depth": 128,
+            "ttft": {
+              "samples_ms": [
+                648.232,
+                687.7229,
+                702.1294,
+                687.0385,
+                714.0628,
+                671.9665,
+                657.6619,
+                650.2199,
+                650.043,
+                654.0397
+              ],
+              "mean_ms": 672.31166,
+              "sd_ms": 24.034719502937605,
+              "cv": 0.035749371806131705,
+              "upper95_ms": 686.2441352245795,
+              "warmup_samples_ms": [
+                768.8472,
+                661.9851
+              ],
+              "peak_bytes": 1607327744
+            },
+            "tpot": {
+              "samples_ms": [
+                58.8675875,
+                59.4153453125,
+                59.264125,
+                59.223096875,
+                59.1398453125,
+                59.0964546875,
+                59.2648890625,
+                60.080165625,
+                58.690303125,
+                58.7447015625
+              ],
+              "mean_ms": 59.17865140625,
+              "sd_ms": 0.39683321966792967,
+              "cv": 0.0067056820363097895,
+              "upper95_ms": 59.40868816622291,
+              "warmup_samples_ms": [
+                60.3382265625,
+                58.615915625
+              ],
+              "peak_bytes": 1607778304
+            },
+            "peak_bytes": 1607778304
+          },
+          "1024": {
+            "depth": 1024,
+            "ttft": {
+              "samples_ms": [
+                4961.0295,
+                4995.5732,
+                4998.9307,
+                4933.908,
+                5030.4036,
+                5044.8372,
+                5033.584,
+                5331.931,
+                4943.2648,
+                5046.8375
+              ],
+              "mean_ms": 5032.02995,
+              "sd_ms": 113.18710019945085,
+              "cv": 0.022493328005619453,
+              "upper95_ms": 5097.642384922659,
+              "warmup_samples_ms": [
+                5093.349,
+                5002.1541
+              ],
+              "peak_bytes": 1710940160
+            },
+            "tpot": {
+              "samples_ms": [
+                62.9147390625,
+                63.039,
+                62.5509828125,
+                62.4229046875,
+                62.22508125,
+                62.4587734375,
+                62.1009328125,
+                61.9425546875,
+                61.55131875,
+                62.5238625
+              ],
+              "mean_ms": 62.373015,
+              "sd_ms": 0.44192330911163336,
+              "cv": 0.0070851683073462676,
+              "upper95_ms": 62.62918963747016,
+              "warmup_samples_ms": [
+                66.2107515625,
+                62.0847640625
+              ],
+              "peak_bytes": 1720950784
+            },
+            "peak_bytes": 1720950784
+          }
+        },
+        "runtime_version": {
+          "build_commit": "441d04598",
+          "build_number": 12900
+        },
+        "peak_bytes": 1720950784
+      },
+      {
+        "label": "mixed-seed-1",
+        "attempt": 1,
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+        "reps": 10,
+        "warmup": 2,
+        "threads": 8,
+        "n_gen": 64,
+        "depth_option": "--n-depth",
+        "workloads": {
+          "128": {
+            "depth": 128,
+            "ttft": {
+              "samples_ms": [
+                697.8156,
+                727.3508,
+                724.7342,
+                719.7761,
+                717.5968,
+                741.4302,
+                722.3551,
+                725.0877,
+                717.6432,
+                751.8335
+              ],
+              "mean_ms": 724.56232,
+              "sd_ms": 14.43715601839764,
+              "cv": 0.01992534750964919,
+              "upper95_ms": 732.9312680343272,
+              "warmup_samples_ms": [
+                824.6681,
+                710.9948
+              ],
+              "peak_bytes": 1710223360
+            },
+            "tpot": {
+              "samples_ms": [
+                58.2999875,
+                58.7914328125,
+                59.5669890625,
+                58.9363046875,
+                58.3850203125,
+                58.724328125,
+                58.2199765625,
+                58.620940625,
+                58.6043515625,
+                58.148678125
+              ],
+              "mean_ms": 58.6298009375,
+              "sd_ms": 0.41848698312508864,
+              "cv": 0.007137786184387702,
+              "upper95_ms": 58.87238997722176,
+              "warmup_samples_ms": [
+                58.5564140625,
+                58.797834375
+              ],
+              "peak_bytes": 1710903296
+            },
+            "peak_bytes": 1710903296
+          },
+          "1024": {
+            "depth": 1024,
+            "ttft": {
+              "samples_ms": [
+                5713.598,
+                5652.6779,
+                5561.1094,
+                5695.5917,
+                5609.3936,
+                5600.1878,
+                5627.1348,
+                5616.4764,
+                5704.3978,
+                5605.5053
+              ],
+              "mean_ms": 5638.6072699999995,
+              "sd_ms": 51.04438020200433,
+              "cv": 0.009052657466247747,
+              "upper95_ms": 5668.19673795412,
+              "warmup_samples_ms": [
+                5616.1089,
+                5600.7695
+              ],
+              "peak_bytes": 1814437888
+            },
+            "tpot": {
+              "samples_ms": [
+                80.733,
+                79.91484375,
+                79.9799421875,
+                80.6688140625,
+                80.5514046875,
+                80.1026109375,
+                81.0194546875,
+                81.01414375,
+                80.085740625,
+                80.315184375
+              ],
+              "mean_ms": 80.43851390625,
+              "sd_ms": 0.41611361664930513,
+              "cv": 0.0051730644493790615,
+              "upper95_ms": 80.6797271500271,
+              "warmup_samples_ms": [
+                80.83830625,
+                80.851590625
+              ],
+              "peak_bytes": 1821528064
+            },
+            "peak_bytes": 1821528064
+          }
+        },
+        "runtime_version": {
+          "build_commit": "441d04598",
+          "build_number": 12900
+        },
+        "peak_bytes": 1821528064
+      },
+      {
+        "label": "q8_0",
+        "attempt": 1,
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "reps": 10,
+        "warmup": 2,
+        "threads": 8,
+        "n_gen": 64,
+        "depth_option": "--n-depth",
+        "workloads": {
+          "128": {
+            "depth": 128,
+            "ttft": {
+              "samples_ms": [
+                1262.9049,
+                1283.8024,
+                1238.6588,
+                1245.521,
+                1229.7126,
+                1266.5913,
+                1178.9711,
+                1258.7353,
+                1255.6956,
+                1242.2424
+              ],
+              "mean_ms": 1246.28354,
+              "sd_ms": 28.324669953483635,
+              "cv": 0.022727308067860413,
+              "upper95_ms": 1262.70281888208,
+              "warmup_samples_ms": [
+                1443.1617,
+                1242.009
+              ],
+              "peak_bytes": 1753665536
+            },
+            "tpot": {
+              "samples_ms": [
+                86.6938625,
+                85.7193625,
+                85.9718203125,
+                85.6503828125,
+                86.316928125,
+                89.0529984375,
+                87.3889671875,
+                86.863021875,
+                85.9959171875,
+                85.5264
+              ],
+              "mean_ms": 86.51796609375,
+              "sd_ms": 1.0708217631012118,
+              "cv": 0.012376871665485987,
+              "upper95_ms": 87.13870134645494,
+              "warmup_samples_ms": [
+                86.72788125,
+                85.9979921875
+              ],
+              "peak_bytes": 1754083328
+            },
+            "peak_bytes": 1754083328
+          },
+          "1024": {
+            "depth": 1024,
+            "ttft": {
+              "samples_ms": [
+                9423.9252,
+                9529.99,
+                9301.1987,
+                9376.2366,
+                9480.9828,
+                9453.4015,
+                9450.7846,
+                9416.3168,
+                9312.2197,
+                9499.4984
+              ],
+              "mean_ms": 9424.45543,
+              "sd_ms": 75.77458612342039,
+              "cv": 0.008040208443472939,
+              "upper95_ms": 9468.380533585598,
+              "warmup_samples_ms": [
+                9650.3955,
+                9450.2324
+              ],
+              "peak_bytes": 1860251648
+            },
+            "tpot": {
+              "samples_ms": [
+                90.07125625,
+                89.4115796875,
+                90.8366828125,
+                92.9699453125,
+                90.4767390625,
+                90.10256875,
+                90.0231890625,
+                90.6808328125,
+                90.681040625,
+                90.30975625
+              ],
+              "mean_ms": 90.55635906250001,
+              "sd_ms": 0.9450580194853532,
+              "cv": 0.010436130927405052,
+              "upper95_ms": 91.10419143643973,
+              "warmup_samples_ms": [
+                90.524721875,
+                90.7581140625
+              ],
+              "peak_bytes": 1867350016
+            },
+            "peak_bytes": 1867350016
+          }
+        },
+        "runtime_version": {
+          "build_commit": "441d04598",
+          "build_number": 12900
+        },
+        "peak_bytes": 1867350016
+      }
+    ],
+    "quality": {
+      "q4_k": {
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+        "split": "train",
+        "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+        "mean_kl": {
+          "mean": 0.037073,
+          "error": 0.000763
+        },
+        "ppl_q": {
+          "mean": 13.792371,
+          "error": 0.549436
+        },
+        "same_top_p_percent": {
+          "mean": 89.902,
+          "error": 0.422
+        }
+      },
+      "q5_k": {
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q5_k.gguf",
+        "split": "train",
+        "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+        "mean_kl": {
+          "mean": 0.011023,
+          "error": 0.00032
+        },
+        "ppl_q": {
+          "mean": 13.237423,
+          "error": 0.523478
+        },
+        "same_top_p_percent": {
+          "mean": 94.451,
+          "error": 0.321
+        }
+      },
+      "q6_k": {
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q6_k.gguf",
+        "split": "train",
+        "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+        "mean_kl": {
+          "mean": 0.004471,
+          "error": 8.8e-05
+        },
+        "ppl_q": {
+          "mean": 13.116755,
+          "error": 0.517363
+        },
+        "same_top_p_percent": {
+          "mean": 96.392,
+          "error": 0.261
+        }
+      },
+      "q8_0": {
+        "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+        "split": "train",
+        "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+        "mean_kl": {
+          "mean": 0.00155,
+          "error": 2.1e-05
+        },
+        "ppl_q": {
+          "mean": 13.113531,
+          "error": 0.517925
+        },
+        "same_top_p_percent": {
+          "mean": 97.627,
+          "error": 0.213
+        }
+      }
+    }
+  },
+  "setup": {
+    "started_at": "2026-12-01T17:46:58.318715+00:00",
+    "invocation": [
+      "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+      "tools/prepare.py",
+      "tools/llama.cpp/b12900/release.json"
+    ],
+    "config": {
+      "threads": 8,
+      "formats": [
+        "q4_k",
+        "q5_k",
+        "q6_k",
+        "q8_0"
+      ],
+      "packing": {
+        "base_type": "Q4_K_M",
+        "base_format": "q4_k",
+        "pure": true,
+        "token_embedding_type": "q8_0",
+        "output_tensor_type": "q8_0"
+      },
+      "matrix_types": [
+        "attn_q",
+        "attn_k",
+        "attn_v",
+        "attn_output",
+        "ffn_gate",
+        "ffn_up",
+        "ffn_down"
+      ],
+      "depth_groups": 4,
+      "workloads": {
+        "prompts": [
+          128,
+          1024
+        ],
+        "n_gen": 64,
+        "reps": 10,
+        "warmup": 2
+      },
+      "quality": {
+        "context": 512,
+        "train_chunks": 20,
+        "test_chunks": 20,
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "subset": "wikitext-2-raw-v1",
+        "train": {
+          "parquet": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+          "path": "data/wiki.train.raw",
+          "sha256": "fc1dd2874bf42e945db9bd38e856ae18010f5c088e7446c706c5ba2f39310ee3"
+        },
+        "test": {
+          "parquet": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+          "path": "data/wiki.test.raw",
+          "sha256": "bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a"
+        }
+      },
+      "limits": {
+        "memory_bytes": null,
+        "ttft_ms": null,
+        "tpot_ms": null
+      },
+      "runtime": {
+        "path": "tools/llama.cpp/b12900",
+        "build": "b12900",
+        "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip",
+        "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc"
+      },
+      "model": {
+        "path": "models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+        "metadata": {
+          "architecture": "qwen2",
+          "block_count": 28,
+          "context_length": 8192,
+          "embedding_length": 1536,
+          "feed_forward_length": 8960,
+          "attention_head_count": 12,
+          "attention_head_count_kv": 2
+        }
+      },
+      "units": {
+        "attn_q@g0": {
+          "matrix": "attn_q",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "attn_k@g0": {
+          "matrix": "attn_k",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "attn_v@g0": {
+          "matrix": "attn_v",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "attn_output@g0": {
+          "matrix": "attn_output",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "ffn_gate@g0": {
+          "matrix": "ffn_gate",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "ffn_up@g0": {
+          "matrix": "ffn_up",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "ffn_down@g0": {
+          "matrix": "ffn_down",
+          "layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "attn_q@g1": {
+          "matrix": "attn_q",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "attn_k@g1": {
+          "matrix": "attn_k",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "attn_v@g1": {
+          "matrix": "attn_v",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "attn_output@g1": {
+          "matrix": "attn_output",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "ffn_gate@g1": {
+          "matrix": "ffn_gate",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "ffn_up@g1": {
+          "matrix": "ffn_up",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "ffn_down@g1": {
+          "matrix": "ffn_down",
+          "layers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "attn_q@g2": {
+          "matrix": "attn_q",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "attn_k@g2": {
+          "matrix": "attn_k",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "attn_v@g2": {
+          "matrix": "attn_v",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "attn_output@g2": {
+          "matrix": "attn_output",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "ffn_gate@g2": {
+          "matrix": "ffn_gate",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "ffn_up@g2": {
+          "matrix": "ffn_up",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "ffn_down@g2": {
+          "matrix": "ffn_down",
+          "layers": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "attn_q@g3": {
+          "matrix": "attn_q",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "attn_k@g3": {
+          "matrix": "attn_k",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "attn_v@g3": {
+          "matrix": "attn_v",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "attn_output@g3": {
+          "matrix": "attn_output",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "ffn_gate@g3": {
+          "matrix": "ffn_gate",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "ffn_up@g3": {
+          "matrix": "ffn_up",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "ffn_down@g3": {
+          "matrix": "ffn_down",
+          "layers": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    "versions": {
+      "python": "3.10.9",
+      "gguf": "0.19.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "psutil": "7.2.2",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.1",
+      "huggingface_hub": "2.5.0"
+    },
+    "source_sha256": {
+      "src/phasecert/__init__.py": "d295798079cf0a45f8314c2e5ed1a71400561f642076a3f62cae7e5253ea6fe9",
+      "src/phasecert/bench.py": "1a957b446bd40d1efefb3a324b6cedf764b28817e63960f9d487d988cc0e8f1b",
+      "src/phasecert/certify.py": "3730ca5323259e1890ac2c3d886e7e3c97c0d3bfef29cfb5b5ea8d5010f67a9f",
+      "src/phasecert/config.py": "62e53c06fa7f17942a52678351a443d8e668ebf4784fad1ad4c1f23867e0664e",
+      "src/phasecert/m1.py": "02bb41dd49b0bef453d0c8e0a51bf475f4aaa0087860c9ebd8ea435028a1d1e5",
+      "src/phasecert/manifest.py": "bc5f4baf13723d6d57b11b79a8b7957c674ec7b102944fd940419db03a690171",
+      "src/phasecert/pack.py": "ce23eeae9ffe8cd89921fb0a29e4224294abc7f6aef905d999bc09dc64f8e4ef",
+      "src/phasecert/quality.py": "d4807e3d1c22a8d24f64795cdebb5e654ac29a3fd41177fb5e8b5fc83d36af94",
+      "src/phasecert/repair.py": "f53a8fe945d1f6673e036176dc2562b8c5c712ed436fc6d92013388ea6aa00d9",
+      "src/phasecert/runtime.py": "e8c0275c36178c54dd96b64c37294168df7d6cae47fccac23185833f93fad643",
+      "src/phasecert/solver.py": "ad7ae5386281fef789fdcf01c59ca9d8f01e5e6bacfb8f8b85d1190381c9c898",
+      "src/validate_config.py": "8e19f8d9e3e72a0e7c8cf9a5f434cb4216bde33450a33a947bfbfa18a65efd2f",
+      "tools/download_ranges.py": "742b35c3dce108b39c7ae2550fb65d7413fa98326151823ae88000f7627c6800",
+      "tools/prepare.py": "55feaa0b6c5b3a08d7533493d710ae46395343fdb3db8632fa2737dc7dd01c39",
+      "requirements.txt": "855adfef029820ed4fba58e56e303f7dce43ca7bb1113cc7ff5e4b60b0fe5fc8"
+    },
+    "machine": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+      "physical_cores": 8,
+      "logical_cores": 16,
+      "ram_bytes": 16423702528,
+      "ac_power": true
+    },
+    "commands": [
+      {
+        "argv": [
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+          "--help"
+        ],
+        "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+        "started_at": "2026-12-01T17:46:58.501162+00:00",
+        "stdout": "runs\\raw\\m1-setup\\000-help-quantize.stdout.txt",
+        "stderr": "runs\\raw\\m1-setup\\000-help-quantize.stderr.txt",
+        "pid": 18800,
+        "exit_code": 1,
+        "peak_working_set_bytes": null,
+        "finished_at": "2026-12-01T17:46:58.549343+00:00",
+        "wall_seconds": 0.044676800000161165
+      },
+      {
+        "argv": [
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+          "--help"
+        ],
+        "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+        "started_at": "2026-12-01T17:46:58.552747+00:00",
+        "stdout": "runs\\raw\\m1-setup\\001-help-perplexity.stdout.txt",
+        "stderr": "runs\\raw\\m1-setup\\001-help-perplexity.stderr.txt",
+        "pid": 12628,
+        "exit_code": 0,
+        "peak_working_set_bytes": null,
+        "finished_at": "2026-12-01T17:46:58.636750+00:00",
+        "wall_seconds": 0.08165270000063174
+      },
+      {
+        "argv": [
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+          "--help"
+        ],
+        "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+        "started_at": "2026-12-01T17:46:58.640021+00:00",
+        "stdout": "runs\\raw\\m1-setup\\002-help-bench.stdout.txt",
+        "stderr": "runs\\raw\\m1-setup\\002-help-bench.stderr.txt",
+        "pid": 26564,
+        "exit_code": 0,
+        "peak_working_set_bytes": null,
+        "finished_at": "2026-12-01T17:46:58.727589+00:00",
+        "wall_seconds": 0.08503730000029464
+      }
+    ],
+    "steps": {
+      "runtime_help_gate": 0.2329859999999826,
+      "model_download_and_metadata": 15.5652441000002,
+      "dataset_download_and_materialization": 1.4102079000003869
+    },
+    "updated_at": "2026-12-01T17:47:16.464757+00:00",
+    "release": {
+      "commit": "441d0459869d534e94919e61c2193b4b7e8ef4a4",
+      "build": "b12900",
+      "published_at": "2026-12-01T14:18:39Z",
+      "archive": "tools\\llama.cpp\\b12900\\llama-b12900-bin-win-cpu-x64.zip",
+      "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc",
+      "path": "tools\\llama.cpp\\b12900",
+      "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip"
+    },
+    "interrupted_model_cli": {
+      "started_at": "2026-12-01T17:29:53.078422+00:00",
+      "commands": [
+        {
+          "argv": [
+            "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+            "--help"
+          ],
+          "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+          "started_at": "2026-12-01T17:29:53.151666+00:00",
+          "stdout": "runs\\raw\\m1-setup\\000-help-quantize.stdout.txt",
+          "stderr": "runs\\raw\\m1-setup\\000-help-quantize.stderr.txt",
+          "pid": 21696,
+          "exit_code": 1,
+          "peak_working_set_bytes": null,
+          "finished_at": "2026-12-01T17:29:53.186801+00:00",
+          "wall_seconds": 0.033251900000323076
+        },
+        {
+          "argv": [
+            "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+            "--help"
+          ],
+          "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+          "started_at": "2026-12-01T17:29:53.189804+00:00",
+          "stdout": "runs\\raw\\m1-setup\\001-help-perplexity.stdout.txt",
+          "stderr": "runs\\raw\\m1-setup\\001-help-perplexity.stderr.txt",
+          "pid": 2172,
+          "exit_code": 0,
+          "peak_working_set_bytes": null,
+          "finished_at": "2026-12-01T17:29:53.241283+00:00",
+          "wall_seconds": 0.049508899999636924
+        },
+        {
+          "argv": [
+            "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+            "--help"
+          ],
+          "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+          "started_at": "2026-12-01T17:29:53.244283+00:00",
+          "stdout": "runs\\raw\\m1-setup\\002-help-bench.stdout.txt",
+          "stderr": "runs\\raw\\m1-setup\\002-help-bench.stderr.txt",
+          "pid": 9340,
+          "exit_code": 0,
+          "peak_working_set_bytes": null,
+          "finished_at": "2026-12-01T17:29:53.324775+00:00",
+          "wall_seconds": 0.07762879999972938
+        },
+        {
+          "argv": [
+            "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\hf.exe",
+            "download",
+            "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+            "qwen2.5-1.5b-instruct-fp16.gguf",
+            "--revision",
+            "91cad51170dc346986eccefdc2dd33a9da36ead9",
+            "--local-dir",
+            "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models"
+          ],
+          "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+          "started_at": "2026-12-01T17:29:57.968255+00:00"
+        }
+      ]
+    },
+    "runtime_capabilities": {
+      "tensor_type": true,
+      "kl_divergence_base": true,
+      "kl_divergence": true,
+      "depth_option": "--n-depth",
+      "no_warmup": true
+    },
+    "model_transport_recovery": {
+      "started_at": "2026-12-01T17:43:42.581503+00:00",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-fp16.gguf",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "bytes": 3560416288,
+      "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+      "workers": 11,
+      "request_mib": 8,
+      "invocation": {
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "filename": "qwen2.5-1.5b-instruct-fp16.gguf",
+        "workers": 11,
+        "request_mib": 8,
+        "reuse_prefixes": true
+      },
+      "status": "complete",
+      "finished_at": "2026-12-01T17:46:55.225131+00:00",
+      "wall_seconds": 192.64438790000077
+    },
+    "status": "complete",
+    "finished_at": "2026-12-01T17:47:16.463748+00:00",
+    "wall_seconds": 17.963991200000237
+  },
+  "preparation_times": {
+    "Virtual environment (observed file interval)": {
+      "wall_seconds": 19.9376233,
+      "status": "complete"
+    },
+    "Install and pin dependencies": {
+      "wall_seconds": 180.1607502,
+      "status": "complete"
+    },
+    "Runtime ZIP transfer and extraction (observed file interval)": {
+      "wall_seconds": 47.007317,
+      "status": "complete"
+    },
+    "Model-free tests (PowerShell wall time)": {
+      "wall_seconds": 11.2972876,
+      "status": "5 passed"
+    },
+    "Model range transfer, initial attempt (observed interval)": {
+      "wall_seconds": 596.1387659999999,
+      "status": "resumed"
+    },
+    "Model range transfer, small requests (observed interval)": {
+      "wall_seconds": 95.278016,
+      "status": "resumed"
+    },
+    "WikiText Parquet transfer (observed file interval)": {
+      "wall_seconds": 23.8139024,
+      "status": "complete"
+    }
+  },
+  "unit_maps": {
+    "q4_k": {
+      "attn_q@g0": "q4_k",
+      "attn_k@g0": "q4_k",
+      "attn_v@g0": "q4_k",
+      "attn_output@g0": "q4_k",
+      "ffn_gate@g0": "q4_k",
+      "ffn_up@g0": "q4_k",
+      "ffn_down@g0": "q4_k",
+      "attn_q@g1": "q4_k",
+      "attn_k@g1": "q4_k",
+      "attn_v@g1": "q4_k",
+      "attn_output@g1": "q4_k",
+      "ffn_gate@g1": "q4_k",
+      "ffn_up@g1": "q4_k",
+      "ffn_down@g1": "q4_k",
+      "attn_q@g2": "q4_k",
+      "attn_k@g2": "q4_k",
+      "attn_v@g2": "q4_k",
+      "attn_output@g2": "q4_k",
+      "ffn_gate@g2": "q4_k",
+      "ffn_up@g2": "q4_k",
+      "ffn_down@g2": "q4_k",
+      "attn_q@g3": "q4_k",
+      "attn_k@g3": "q4_k",
+      "attn_v@g3": "q4_k",
+      "attn_output@g3": "q4_k",
+      "ffn_gate@g3": "q4_k",
+      "ffn_up@g3": "q4_k",
+      "ffn_down@g3": "q4_k"
+    },
+    "q5_k": {
+      "attn_q@g0": "q5_k",
+      "attn_k@g0": "q5_k",
+      "attn_v@g0": "q5_k",
+      "attn_output@g0": "q5_k",
+      "ffn_gate@g0": "q5_k",
+      "ffn_up@g0": "q5_k",
+      "ffn_down@g0": "q5_k",
+      "attn_q@g1": "q5_k",
+      "attn_k@g1": "q5_k",
+      "attn_v@g1": "q5_k",
+      "attn_output@g1": "q5_k",
+      "ffn_gate@g1": "q5_k",
+      "ffn_up@g1": "q5_k",
+      "ffn_down@g1": "q5_k",
+      "attn_q@g2": "q5_k",
+      "attn_k@g2": "q5_k",
+      "attn_v@g2": "q5_k",
+      "attn_output@g2": "q5_k",
+      "ffn_gate@g2": "q5_k",
+      "ffn_up@g2": "q5_k",
+      "ffn_down@g2": "q5_k",
+      "attn_q@g3": "q5_k",
+      "attn_k@g3": "q5_k",
+      "attn_v@g3": "q5_k",
+      "attn_output@g3": "q5_k",
+      "ffn_gate@g3": "q5_k",
+      "ffn_up@g3": "q5_k",
+      "ffn_down@g3": "q5_k"
+    },
+    "q6_k": {
+      "attn_q@g0": "q6_k",
+      "attn_k@g0": "q6_k",
+      "attn_v@g0": "q6_k",
+      "attn_output@g0": "q6_k",
+      "ffn_gate@g0": "q6_k",
+      "ffn_up@g0": "q6_k",
+      "ffn_down@g0": "q6_k",
+      "attn_q@g1": "q6_k",
+      "attn_k@g1": "q6_k",
+      "attn_v@g1": "q6_k",
+      "attn_output@g1": "q6_k",
+      "ffn_gate@g1": "q6_k",
+      "ffn_up@g1": "q6_k",
+      "ffn_down@g1": "q6_k",
+      "attn_q@g2": "q6_k",
+      "attn_k@g2": "q6_k",
+      "attn_v@g2": "q6_k",
+      "attn_output@g2": "q6_k",
+      "ffn_gate@g2": "q6_k",
+      "ffn_up@g2": "q6_k",
+      "ffn_down@g2": "q6_k",
+      "attn_q@g3": "q6_k",
+      "attn_k@g3": "q6_k",
+      "attn_v@g3": "q6_k",
+      "attn_output@g3": "q6_k",
+      "ffn_gate@g3": "q6_k",
+      "ffn_up@g3": "q6_k",
+      "ffn_down@g3": "q6_k"
+    },
+    "q8_0": {
+      "attn_q@g0": "q8_0",
+      "attn_k@g0": "q8_0",
+      "attn_v@g0": "q8_0",
+      "attn_output@g0": "q8_0",
+      "ffn_gate@g0": "q8_0",
+      "ffn_up@g0": "q8_0",
+      "ffn_down@g0": "q8_0",
+      "attn_q@g1": "q8_0",
+      "attn_k@g1": "q8_0",
+      "attn_v@g1": "q8_0",
+      "attn_output@g1": "q8_0",
+      "ffn_gate@g1": "q8_0",
+      "ffn_up@g1": "q8_0",
+      "ffn_down@g1": "q8_0",
+      "attn_q@g2": "q8_0",
+      "attn_k@g2": "q8_0",
+      "attn_v@g2": "q8_0",
+      "attn_output@g2": "q8_0",
+      "ffn_gate@g2": "q8_0",
+      "ffn_up@g2": "q8_0",
+      "ffn_down@g2": "q8_0",
+      "attn_q@g3": "q8_0",
+      "attn_k@g3": "q8_0",
+      "attn_v@g3": "q8_0",
+      "attn_output@g3": "q8_0",
+      "ffn_gate@g3": "q8_0",
+      "ffn_up@g3": "q8_0",
+      "ffn_down@g3": "q8_0"
+    },
+    "mixed-seed-0": {
+      "attn_q@g0": "q8_0",
+      "attn_k@g0": "q8_0",
+      "attn_v@g0": "q4_k",
+      "attn_output@g0": "q6_k",
+      "ffn_gate@g0": "q8_0",
+      "ffn_up@g0": "q8_0",
+      "ffn_down@g0": "q6_k",
+      "attn_q@g1": "q8_0",
+      "attn_k@g1": "q6_k",
+      "attn_v@g1": "q5_k",
+      "attn_output@g1": "q5_k",
+      "ffn_gate@g1": "q6_k",
+      "ffn_up@g1": "q5_k",
+      "ffn_down@g1": "q4_k",
+      "attn_q@g2": "q6_k",
+      "attn_k@g2": "q5_k",
+      "attn_v@g2": "q6_k",
+      "attn_output@g2": "q4_k",
+      "ffn_gate@g2": "q4_k",
+      "ffn_up@g2": "q6_k",
+      "ffn_down@g2": "q8_0",
+      "attn_q@g3": "q4_k",
+      "attn_k@g3": "q6_k",
+      "attn_v@g3": "q8_0",
+      "attn_output@g3": "q6_k",
+      "ffn_gate@g3": "q5_k",
+      "ffn_up@g3": "q8_0",
+      "ffn_down@g3": "q8_0"
+    },
+    "mixed-seed-1": {
+      "attn_q@g0": "q5_k",
+      "attn_k@g0": "q4_k",
+      "attn_v@g0": "q6_k",
+      "attn_output@g0": "q4_k",
+      "ffn_gate@g0": "q8_0",
+      "ffn_up@g0": "q8_0",
+      "ffn_down@g0": "q8_0",
+      "attn_q@g1": "q8_0",
+      "attn_k@g1": "q5_k",
+      "attn_v@g1": "q4_k",
+      "attn_output@g1": "q8_0",
+      "ffn_gate@g1": "q4_k",
+      "ffn_up@g1": "q8_0",
+      "ffn_down@g1": "q8_0",
+      "attn_q@g2": "q4_k",
+      "attn_k@g2": "q8_0",
+      "attn_v@g2": "q6_k",
+      "attn_output@g2": "q5_k",
+      "ffn_gate@g2": "q4_k",
+      "ffn_up@g2": "q6_k",
+      "ffn_down@g2": "q4_k",
+      "attn_q@g3": "q4_k",
+      "attn_k@g3": "q4_k",
+      "attn_v@g3": "q4_k",
+      "attn_output@g3": "q8_0",
+      "ffn_gate@g3": "q5_k",
+      "ffn_up@g3": "q8_0",
+      "ffn_down@g3": "q4_k"
+    }
+  },
+  "runtime_capabilities": {
+    "tensor_type": true,
+    "kl_divergence_base": true,
+    "kl_divergence": true,
+    "depth_option": "--n-depth",
+    "no_warmup": true
+  },
+  "start_cpu_busy_percent": 15.0,
+  "packs": [
+    {
+      "unit_bytes": {
+        "attn_q@g0": 9289728,
+        "attn_k@g0": 1548288,
+        "attn_v@g0": 1548288,
+        "attn_output@g0": 9289728,
+        "ffn_gate@g0": 54190080,
+        "ffn_up@g0": 54190080,
+        "ffn_down@g0": 54190080,
+        "attn_q@g1": 9289728,
+        "attn_k@g1": 1548288,
+        "attn_v@g1": 1548288,
+        "attn_output@g1": 9289728,
+        "ffn_gate@g1": 54190080,
+        "ffn_up@g1": 54190080,
+        "ffn_down@g1": 54190080,
+        "attn_q@g2": 9289728,
+        "attn_k@g2": 1548288,
+        "attn_v@g2": 1548288,
+        "attn_output@g2": 9289728,
+        "ffn_gate@g2": 54190080,
+        "ffn_up@g2": 54190080,
+        "ffn_down@g2": 54190080,
+        "attn_q@g3": 9289728,
+        "attn_k@g3": 1548288,
+        "attn_v@g3": 1548288,
+        "attn_output@g3": 9289728,
+        "ffn_gate@g3": 54190080,
+        "ffn_up@g3": 54190080,
+        "ffn_down@g3": 54190080
+      },
+      "total_file_bytes": 1239434272,
+      "tensor_bytes": 1233483776,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q4_K": 196,
+        "Q8_0": 2
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q4_K": 196,
+        "Q8_0": 2
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+      "sha256": "2e39c294d50b62d4e94b0a55035b9c731b1ec055e4e77b234960d3bfbae03820",
+      "map_sha256": "3612cc7e24e8f0c2656dfe709287c66330d5d543570bdec347410e487e470fbb",
+      "cache_hit": false
+    },
+    {
+      "unit_bytes": {
+        "attn_q@g0": 11354112,
+        "attn_k@g0": 1892352,
+        "attn_v@g0": 1892352,
+        "attn_output@g0": 11354112,
+        "ffn_gate@g0": 66232320,
+        "ffn_up@g0": 66232320,
+        "ffn_down@g0": 66232320,
+        "attn_q@g1": 11354112,
+        "attn_k@g1": 1892352,
+        "attn_v@g1": 1892352,
+        "attn_output@g1": 11354112,
+        "ffn_gate@g1": 66232320,
+        "ffn_up@g1": 66232320,
+        "ffn_down@g1": 66232320,
+        "attn_q@g2": 11354112,
+        "attn_k@g2": 1892352,
+        "attn_v@g2": 1892352,
+        "attn_output@g2": 11354112,
+        "ffn_gate@g2": 66232320,
+        "ffn_up@g2": 66232320,
+        "ffn_down@g2": 66232320,
+        "attn_q@g3": 11354112,
+        "attn_k@g3": 1892352,
+        "attn_v@g3": 1892352,
+        "attn_output@g3": 11354112,
+        "ffn_gate@g3": 66232320,
+        "ffn_up@g3": 66232320,
+        "ffn_down@g3": 66232320
+      },
+      "total_file_bytes": 1403208736,
+      "tensor_bytes": 1397258240,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q5_K": 196,
+        "Q8_0": 2
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q5_K": 196,
+        "Q8_0": 2
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q5_k.gguf",
+      "sha256": "f69942550afb2ea5ac0fd5d1da71852db55d39a10a939177b5555e5ab0e53d38",
+      "map_sha256": "8829a43cda4f1ca2b6ea5f6a1e9a384fedeafbace1021a8304d00fb6394003b3",
+      "cache_hit": false
+    },
+    {
+      "unit_bytes": {
+        "attn_q@g0": 13547520,
+        "attn_k@g0": 2257920,
+        "attn_v@g0": 2257920,
+        "attn_output@g0": 13547520,
+        "ffn_gate@g0": 79027200,
+        "ffn_up@g0": 79027200,
+        "ffn_down@g0": 79027200,
+        "attn_q@g1": 13547520,
+        "attn_k@g1": 2257920,
+        "attn_v@g1": 2257920,
+        "attn_output@g1": 13547520,
+        "ffn_gate@g1": 79027200,
+        "ffn_up@g1": 79027200,
+        "ffn_down@g1": 79027200,
+        "attn_q@g2": 13547520,
+        "attn_k@g2": 2257920,
+        "attn_v@g2": 2257920,
+        "attn_output@g2": 13547520,
+        "ffn_gate@g2": 79027200,
+        "ffn_up@g2": 79027200,
+        "ffn_down@g2": 79027200,
+        "attn_q@g3": 13547520,
+        "attn_k@g3": 2257920,
+        "attn_v@g3": 2257920,
+        "attn_output@g3": 13547520,
+        "ffn_gate@g3": 79027200,
+        "ffn_up@g3": 79027200,
+        "ffn_down@g3": 79027200
+      },
+      "total_file_bytes": 1577219104,
+      "tensor_bytes": 1571268608,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q6_K": 196,
+        "Q8_0": 2
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q6_K": 196,
+        "Q8_0": 2
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q6_k.gguf",
+      "sha256": "28d45bfe148892cb3740768fe745b5acb99670b215bcf6019994ff1bc638b022",
+      "map_sha256": "87013bef8ce61019aad35831c1ce3c5a27dc9d1099bdfe042127d9433afbf5fd",
+      "cache_hit": false
+    },
+    {
+      "unit_bytes": {
+        "attn_q@g0": 17547264,
+        "attn_k@g0": 2924544,
+        "attn_v@g0": 2924544,
+        "attn_output@g0": 17547264,
+        "ffn_gate@g0": 102359040,
+        "ffn_up@g0": 102359040,
+        "ffn_down@g0": 102359040,
+        "attn_q@g1": 17547264,
+        "attn_k@g1": 2924544,
+        "attn_v@g1": 2924544,
+        "attn_output@g1": 17547264,
+        "ffn_gate@g1": 102359040,
+        "ffn_up@g1": 102359040,
+        "ffn_down@g1": 102359040,
+        "attn_q@g2": 17547264,
+        "attn_k@g2": 2924544,
+        "attn_v@g2": 2924544,
+        "attn_output@g2": 17547264,
+        "ffn_gate@g2": 102359040,
+        "ffn_up@g2": 102359040,
+        "ffn_down@g2": 102359040,
+        "attn_q@g3": 17547264,
+        "attn_k@g3": 2924544,
+        "attn_v@g3": 2924544,
+        "attn_output@g3": 17547264,
+        "ffn_gate@g3": 102359040,
+        "ffn_up@g3": 102359040,
+        "ffn_down@g3": 102359040
+      },
+      "total_file_bytes": 1894532128,
+      "tensor_bytes": 1888581632,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q8_0": 198
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q8_0": 198
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+      "sha256": "638c616e65580140670a5ee88d09e4c4adce3e67cf7d11e4090a91f2657a0a39",
+      "map_sha256": "b9b0239ecfb4fb8b01f56d1e4bb0a917622e20cbc6ae4a59de135eef6dc6309d",
+      "cache_hit": false
+    },
+    {
+      "unit_bytes": {
+        "attn_q@g0": 17547264,
+        "attn_k@g0": 2924544,
+        "attn_v@g0": 1548288,
+        "attn_output@g0": 13547520,
+        "ffn_gate@g0": 102359040,
+        "ffn_up@g0": 102359040,
+        "ffn_down@g0": 79027200,
+        "attn_q@g1": 17547264,
+        "attn_k@g1": 2257920,
+        "attn_v@g1": 1892352,
+        "attn_output@g1": 11354112,
+        "ffn_gate@g1": 79027200,
+        "ffn_up@g1": 66232320,
+        "ffn_down@g1": 54190080,
+        "attn_q@g2": 13547520,
+        "attn_k@g2": 1892352,
+        "attn_v@g2": 2257920,
+        "attn_output@g2": 9289728,
+        "ffn_gate@g2": 54190080,
+        "ffn_up@g2": 79027200,
+        "ffn_down@g2": 102359040,
+        "attn_q@g3": 9289728,
+        "attn_k@g3": 2257920,
+        "attn_v@g3": 2924544,
+        "attn_output@g3": 13547520,
+        "ffn_gate@g3": 66232320,
+        "ffn_up@g3": 102359040,
+        "ffn_down@g3": 102359040
+      },
+      "total_file_bytes": 1615797280,
+      "tensor_bytes": 1609846784,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q4_K": 35,
+        "Q5_K": 35,
+        "Q6_K": 63,
+        "Q8_0": 65
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q4_K": 35,
+        "Q5_K": 35,
+        "Q6_K": 63,
+        "Q8_0": 65
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+      "sha256": "61eec66099169fc5056ad898cb909838d292465c276a215f3dd1f8018c0d611c",
+      "map_sha256": "4177c5307723ba69c3933d2493892c6eb3ef8d3cd8018301024e7b0764571f46",
+      "cache_hit": false
+    },
+    {
+      "unit_bytes": {
+        "attn_q@g0": 11354112,
+        "attn_k@g0": 1548288,
+        "attn_v@g0": 2257920,
+        "attn_output@g0": 9289728,
+        "ffn_gate@g0": 102359040,
+        "ffn_up@g0": 102359040,
+        "ffn_down@g0": 102359040,
+        "attn_q@g1": 17547264,
+        "attn_k@g1": 1892352,
+        "attn_v@g1": 1548288,
+        "attn_output@g1": 17547264,
+        "ffn_gate@g1": 54190080,
+        "ffn_up@g1": 102359040,
+        "ffn_down@g1": 102359040,
+        "attn_q@g2": 9289728,
+        "attn_k@g2": 2924544,
+        "attn_v@g2": 2257920,
+        "attn_output@g2": 11354112,
+        "ffn_gate@g2": 54190080,
+        "ffn_up@g2": 79027200,
+        "ffn_down@g2": 54190080,
+        "attn_q@g3": 9289728,
+        "attn_k@g3": 1548288,
+        "attn_v@g3": 1548288,
+        "attn_output@g3": 17547264,
+        "ffn_gate@g3": 66232320,
+        "ffn_up@g3": 102359040,
+        "ffn_down@g3": 54190080
+      },
+      "total_file_bytes": 1597368352,
+      "tensor_bytes": 1591417856,
+      "weight_type_counts": {
+        "F32": 57,
+        "Q4_K": 77,
+        "Q5_K": 28,
+        "Q6_K": 21,
+        "Q8_0": 72
+      },
+      "tensor_type_counts": {
+        "F32": 141,
+        "Q4_K": 77,
+        "Q5_K": 28,
+        "Q6_K": 21,
+        "Q8_0": 72
+      },
+      "output_weight_present": true,
+      "mismatches": [],
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+      "sha256": "f1e81045868d297f80e97d82a6e89d0ffcdfedc443c4575448a87d69a9a18259",
+      "map_sha256": "694fdb378c5217b80322bbffe94dd195b0ad56e96cbcad295436817719ed3759",
+      "cache_hit": false
+    }
+  ],
+  "wall_seconds": 1976.4436123999994,
+  "continuations": [
+    {
+      "started_at": "2026-12-01T17:53:07.352801+00:00",
+      "invocation": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\src\\phasecert\\m1.py",
+        "--resume-after-packing"
+      ],
+      "versions": {
+        "python": "3.10.9",
+        "gguf": "0.19.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "psutil": "7.2.2",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1",
+        "huggingface_hub": "2.5.0"
+      },
+      "source_sha256": {
+        "src/phasecert/__init__.py": "d295798079cf0a45f8314c2e5ed1a71400561f642076a3f62cae7e5253ea6fe9",
+        "src/phasecert/bench.py": "1a957b446bd40d1efefb3a324b6cedf764b28817e63960f9d487d988cc0e8f1b",
+        "src/phasecert/certify.py": "3730ca5323259e1890ac2c3d886e7e3c97c0d3bfef29cfb5b5ea8d5010f67a9f",
+        "src/phasecert/config.py": "62e53c06fa7f17942a52678351a443d8e668ebf4784fad1ad4c1f23867e0664e",
+        "src/phasecert/m1.py": "e308b16b6c2266248921f86884676d539c24ad4e86d5da54bcfd199b28f99208",
+        "src/phasecert/manifest.py": "8ca535469b02be3020359872a221fe84d2e772bcdc5552cb78925698efdbcee8",
+        "src/phasecert/pack.py": "ce23eeae9ffe8cd89921fb0a29e4224294abc7f6aef905d999bc09dc64f8e4ef",
+        "src/phasecert/quality.py": "d4807e3d1c22a8d24f64795cdebb5e654ac29a3fd41177fb5e8b5fc83d36af94",
+        "src/phasecert/repair.py": "f53a8fe945d1f6673e036176dc2562b8c5c712ed436fc6d92013388ea6aa00d9",
+        "src/phasecert/runtime.py": "e8c0275c36178c54dd96b64c37294168df7d6cae47fccac23185833f93fad643",
+        "src/phasecert/solver.py": "ad7ae5386281fef789fdcf01c59ca9d8f01e5e6bacfb8f8b85d1190381c9c898",
+        "src/validate_config.py": "8e19f8d9e3e72a0e7c8cf9a5f434cb4216bde33450a33a947bfbfa18a65efd2f",
+        "tools/download_ranges.py": "742b35c3dce108b39c7ae2550fb65d7413fa98326151823ae88000f7627c6800",
+        "tools/prepare.py": "55feaa0b6c5b3a08d7533493d710ae46395343fdb3db8632fa2737dc7dd01c39",
+        "requirements.txt": "855adfef029820ed4fba58e56e303f7dce43ca7bb1113cc7ff5e4b60b0fe5fc8"
+      },
+      "machine": {
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+        "physical_cores": 8,
+        "logical_cores": 16,
+        "ram_bytes": 16423702528,
+        "ac_power": true
+      }
+    },
+    {
+      "started_at": "2026-12-01T18:10:07.755307+00:00",
+      "invocation": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\src\\phasecert\\m1.py",
+        "--resume"
+      ],
+      "versions": {
+        "python": "3.10.9",
+        "gguf": "0.19.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "psutil": "7.2.2",
+        "pandas": "2.3.3",
+        "pyarrow": "25.0.1",
+        "huggingface_hub": "2.5.0"
+      },
+      "source_sha256": {
+        "src/phasecert/__init__.py": "d295798079cf0a45f8314c2e5ed1a71400561f642076a3f62cae7e5253ea6fe9",
+        "src/phasecert/bench.py": "1a957b446bd40d1efefb3a324b6cedf764b28817e63960f9d487d988cc0e8f1b",
+        "src/phasecert/certify.py": "3730ca5323259e1890ac2c3d886e7e3c97c0d3bfef29cfb5b5ea8d5010f67a9f",
+        "src/phasecert/config.py": "62e53c06fa7f17942a52678351a443d8e668ebf4784fad1ad4c1f23867e0664e",
+        "src/phasecert/m1.py": "11a09b65770e8289119e093a78b144e8b79b2f0eb21191fb53005c9ba44d32a5",
+        "src/phasecert/manifest.py": "d12a5f04146f1008bd4ca97716825ea791046747e5f95d7006360931643e9dc0",
+        "src/phasecert/pack.py": "ce23eeae9ffe8cd89921fb0a29e4224294abc7f6aef905d999bc09dc64f8e4ef",
+        "src/phasecert/quality.py": "d4807e3d1c22a8d24f64795cdebb5e654ac29a3fd41177fb5e8b5fc83d36af94",
+        "src/phasecert/repair.py": "f53a8fe945d1f6673e036176dc2562b8c5c712ed436fc6d92013388ea6aa00d9",
+        "src/phasecert/runtime.py": "e8c0275c36178c54dd96b64c37294168df7d6cae47fccac23185833f93fad643",
+        "src/phasecert/solver.py": "ad7ae5386281fef789fdcf01c59ca9d8f01e5e6bacfb8f8b85d1190381c9c898",
+        "src/validate_config.py": "8e19f8d9e3e72a0e7c8cf9a5f434cb4216bde33450a33a947bfbfa18a65efd2f",
+        "tools/download_ranges.py": "742b35c3dce108b39c7ae2550fb65d7413fa98326151823ae88000f7627c6800",
+        "tools/prepare.py": "55feaa0b6c5b3a08d7533493d710ae46395343fdb3db8632fa2737dc7dd01c39",
+        "requirements.txt": "855adfef029820ed4fba58e56e303f7dce43ca7bb1113cc7ff5e4b60b0fe5fc8"
+      },
+      "machine": {
+        "platform": "Windows-10-10.0.26300-SP0",
+        "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+        "physical_cores": 8,
+        "logical_cores": 16,
+        "ram_bytes": 16423702528,
+        "ac_power": true
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+      "reps": 10,
+      "warmup": 2,
+      "threads": 8,
+      "n_gen": 64,
+      "depth_option": "--n-depth",
+      "workloads": {
+        "128": {
+          "depth": 128,
+          "ttft": {
+            "samples_ms": [
+              499.3263,
+              498.0341,
+              498.2473,
+              487.3595,
+              505.1055,
+              514.5204,
+              509.6322,
+              508.5874,
+              496.8129,
+              481.3274
+            ],
+            "mean_ms": 499.8953,
+            "sd_ms": 10.161570691799783,
+            "cv": 0.020327397940728353,
+            "upper95_ms": 505.78577156922347,
+            "warmup_samples_ms": [
+              605.8693,
+              499.7213
+            ],
+            "peak_bytes": 1835663360
+          },
+          "tpot": {
+            "samples_ms": [
+              49.4019625,
+              49.7253859375,
+              50.81815,
+              50.1361078125,
+              49.930771875,
+              50.467653125,
+              49.842140625,
+              50.3630671875,
+              49.9642046875,
+              49.6605796875
+            ],
+            "mean_ms": 50.03100234375,
+            "sd_ms": 0.4226979269637429,
+            "cv": 0.008448719936880246,
+            "upper95_ms": 50.27603238848107,
+            "warmup_samples_ms": [
+              49.7132703125,
+              49.4223625
+            ],
+            "peak_bytes": 1836011520
+          },
+          "peak_bytes": 1836011520
+        },
+        "1024": {
+          "depth": 1024,
+          "ttft": {
+            "samples_ms": [
+              3934.5468,
+              3856.1623,
+              3902.2019,
+              3897.5537,
+              3905.9891,
+              3876.0274,
+              3887.8165,
+              3909.4516,
+              3939.6483,
+              3885.4304
+            ],
+            "mean_ms": 3899.4827999999998,
+            "sd_ms": 25.28936830163131,
+            "cv": 0.006485313463013944,
+            "upper95_ms": 3914.142571555257,
+            "warmup_samples_ms": [
+              4033.8653,
+              3881.4975
+            ],
+            "peak_bytes": 1939210240
+          },
+          "tpot": {
+            "samples_ms": [
+              53.0680796875,
+              53.23570625,
+              53.3085609375,
+              54.95686875,
+              53.74320625,
+              52.44760625,
+              52.3329875,
+              3156.1624171875,
+              65.20823125,
+              58.600684375
+            ],
+            "mean_ms": 365.30643484375,
+            "sd_ms": 980.614863276554,
+            "cv": 2.6843624139716717,
+            "upper95_ms": 933.7504429290209,
+            "warmup_samples_ms": [
+              53.9996578125,
+              53.178746875
+            ],
+            "peak_bytes": 1949503488
+          },
+          "peak_bytes": 1949503488
+        }
+      },
+      "runtime_version": {
+        "build_commit": "441d04598",
+        "build_number": 12900
+      },
+      "peak_bytes": 1949503488
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+      "reps": 10,
+      "warmup": 2,
+      "threads": 8,
+      "n_gen": 64,
+      "depth_option": "--n-depth",
+      "workloads": {
+        "128": {
+          "depth": 128,
+          "ttft": {
+            "samples_ms": [
+              541.2969,
+              550.105,
+              492.3271,
+              496.1641,
+              492.6339,
+              509.1007,
+              502.7085,
+              520.7381,
+              524.2662,
+              526.2822
+            ],
+            "mean_ms": 515.56227,
+            "sd_ms": 20.335462880672836,
+            "cv": 0.03944327206231138,
+            "upper95_ms": 527.3503556787492,
+            "warmup_samples_ms": [
+              631.7641,
+              493.1614
+            ],
+            "peak_bytes": 1835532288
+          },
+          "tpot": {
+            "samples_ms": [
+              49.864196875,
+              51.0625671875,
+              50.238578125,
+              50.0398796875,
+              50.041890625,
+              50.0633015625,
+              49.51168125,
+              49.899721875,
+              50.1766234375,
+              50.2955984375
+            ],
+            "mean_ms": 50.11940390625,
+            "sd_ms": 0.39948238603877817,
+            "cv": 0.007970613273574106,
+            "upper95_ms": 50.35097633818377,
+            "warmup_samples_ms": [
+              50.8129875,
+              50.3660359375
+            ],
+            "peak_bytes": 1836089344
+          },
+          "peak_bytes": 1836089344
+        },
+        "1024": {
+          "depth": 1024,
+          "ttft": {
+            "samples_ms": [
+              3943.7966,
+              3895.2853,
+              3848.603,
+              3954.3059,
+              4020.4684,
+              3922.1819,
+              3913.9124,
+              3992.3585,
+              3936.5928,
+              3924.7797
+            ],
+            "mean_ms": 3935.22845,
+            "sd_ms": 48.07644616597033,
+            "cv": 0.012216939061306678,
+            "upper95_ms": 3963.0974623681846,
+            "warmup_samples_ms": [
+              4082.1954,
+              3912.367
+            ],
+            "peak_bytes": 1942425600
+          },
+          "tpot": {
+            "samples_ms": [
+              53.68954375,
+              53.3441734375,
+              53.324446875,
+              53.539028125,
+              52.9472703125,
+              53.3259984375,
+              53.2523671875,
+              52.9055421875,
+              53.2067765625,
+              53.640121875
+            ],
+            "mean_ms": 53.317526875,
+            "sd_ms": 0.261552906806065,
+            "cv": 0.004905570872018527,
+            "upper95_ms": 53.469144179855455,
+            "warmup_samples_ms": [
+              53.670284375,
+              53.3147046875
+            ],
+            "peak_bytes": 1949691904
+          },
+          "peak_bytes": 1949691904
+        }
+      },
+      "runtime_version": {
+        "build_commit": "441d04598",
+        "build_number": 12900
+      },
+      "peak_bytes": 1949691904
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-0.gguf",
+      "reps": 10,
+      "warmup": 2,
+      "threads": 8,
+      "n_gen": 64,
+      "depth_option": "--n-depth",
+      "workloads": {
+        "128": {
+          "depth": 128,
+          "ttft": {
+            "samples_ms": [
+              648.232,
+              687.7229,
+              702.1294,
+              687.0385,
+              714.0628,
+              671.9665,
+              657.6619,
+              650.2199,
+              650.043,
+              654.0397
+            ],
+            "mean_ms": 672.31166,
+            "sd_ms": 24.034719502937605,
+            "cv": 0.035749371806131705,
+            "upper95_ms": 686.2441352245795,
+            "warmup_samples_ms": [
+              768.8472,
+              661.9851
+            ],
+            "peak_bytes": 1607327744
+          },
+          "tpot": {
+            "samples_ms": [
+              58.8675875,
+              59.4153453125,
+              59.264125,
+              59.223096875,
+              59.1398453125,
+              59.0964546875,
+              59.2648890625,
+              60.080165625,
+              58.690303125,
+              58.7447015625
+            ],
+            "mean_ms": 59.17865140625,
+            "sd_ms": 0.39683321966792967,
+            "cv": 0.0067056820363097895,
+            "upper95_ms": 59.40868816622291,
+            "warmup_samples_ms": [
+              60.3382265625,
+              58.615915625
+            ],
+            "peak_bytes": 1607778304
+          },
+          "peak_bytes": 1607778304
+        },
+        "1024": {
+          "depth": 1024,
+          "ttft": {
+            "samples_ms": [
+              4961.0295,
+              4995.5732,
+              4998.9307,
+              4933.908,
+              5030.4036,
+              5044.8372,
+              5033.584,
+              5331.931,
+              4943.2648,
+              5046.8375
+            ],
+            "mean_ms": 5032.02995,
+            "sd_ms": 113.18710019945085,
+            "cv": 0.022493328005619453,
+            "upper95_ms": 5097.642384922659,
+            "warmup_samples_ms": [
+              5093.349,
+              5002.1541
+            ],
+            "peak_bytes": 1710940160
+          },
+          "tpot": {
+            "samples_ms": [
+              62.9147390625,
+              63.039,
+              62.5509828125,
+              62.4229046875,
+              62.22508125,
+              62.4587734375,
+              62.1009328125,
+              61.9425546875,
+              61.55131875,
+              62.5238625
+            ],
+            "mean_ms": 62.373015,
+            "sd_ms": 0.44192330911163336,
+            "cv": 0.0070851683073462676,
+            "upper95_ms": 62.62918963747016,
+            "warmup_samples_ms": [
+              66.2107515625,
+              62.0847640625
+            ],
+            "peak_bytes": 1720950784
+          },
+          "peak_bytes": 1720950784
+        }
+      },
+      "runtime_version": {
+        "build_commit": "441d04598",
+        "build_number": 12900
+      },
+      "peak_bytes": 1720950784
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\mixed-seed-1.gguf",
+      "reps": 10,
+      "warmup": 2,
+      "threads": 8,
+      "n_gen": 64,
+      "depth_option": "--n-depth",
+      "workloads": {
+        "128": {
+          "depth": 128,
+          "ttft": {
+            "samples_ms": [
+              697.8156,
+              727.3508,
+              724.7342,
+              719.7761,
+              717.5968,
+              741.4302,
+              722.3551,
+              725.0877,
+              717.6432,
+              751.8335
+            ],
+            "mean_ms": 724.56232,
+            "sd_ms": 14.43715601839764,
+            "cv": 0.01992534750964919,
+            "upper95_ms": 732.9312680343272,
+            "warmup_samples_ms": [
+              824.6681,
+              710.9948
+            ],
+            "peak_bytes": 1710223360
+          },
+          "tpot": {
+            "samples_ms": [
+              58.2999875,
+              58.7914328125,
+              59.5669890625,
+              58.9363046875,
+              58.3850203125,
+              58.724328125,
+              58.2199765625,
+              58.620940625,
+              58.6043515625,
+              58.148678125
+            ],
+            "mean_ms": 58.6298009375,
+            "sd_ms": 0.41848698312508864,
+            "cv": 0.007137786184387702,
+            "upper95_ms": 58.87238997722176,
+            "warmup_samples_ms": [
+              58.5564140625,
+              58.797834375
+            ],
+            "peak_bytes": 1710903296
+          },
+          "peak_bytes": 1710903296
+        },
+        "1024": {
+          "depth": 1024,
+          "ttft": {
+            "samples_ms": [
+              5713.598,
+              5652.6779,
+              5561.1094,
+              5695.5917,
+              5609.3936,
+              5600.1878,
+              5627.1348,
+              5616.4764,
+              5704.3978,
+              5605.5053
+            ],
+            "mean_ms": 5638.6072699999995,
+            "sd_ms": 51.04438020200433,
+            "cv": 0.009052657466247747,
+            "upper95_ms": 5668.19673795412,
+            "warmup_samples_ms": [
+              5616.1089,
+              5600.7695
+            ],
+            "peak_bytes": 1814437888
+          },
+          "tpot": {
+            "samples_ms": [
+              80.733,
+              79.91484375,
+              79.9799421875,
+              80.6688140625,
+              80.5514046875,
+              80.1026109375,
+              81.0194546875,
+              81.01414375,
+              80.085740625,
+              80.315184375
+            ],
+            "mean_ms": 80.43851390625,
+            "sd_ms": 0.41611361664930513,
+            "cv": 0.0051730644493790615,
+            "upper95_ms": 80.6797271500271,
+            "warmup_samples_ms": [
+              80.83830625,
+              80.851590625
+            ],
+            "peak_bytes": 1821528064
+          },
+          "peak_bytes": 1821528064
+        }
+      },
+      "runtime_version": {
+        "build_commit": "441d04598",
+        "build_number": 12900
+      },
+      "peak_bytes": 1821528064
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+      "reps": 10,
+      "warmup": 2,
+      "threads": 8,
+      "n_gen": 64,
+      "depth_option": "--n-depth",
+      "workloads": {
+        "128": {
+          "depth": 128,
+          "ttft": {
+            "samples_ms": [
+              1262.9049,
+              1283.8024,
+              1238.6588,
+              1245.521,
+              1229.7126,
+              1266.5913,
+              1178.9711,
+              1258.7353,
+              1255.6956,
+              1242.2424
+            ],
+            "mean_ms": 1246.28354,
+            "sd_ms": 28.324669953483635,
+            "cv": 0.022727308067860413,
+            "upper95_ms": 1262.70281888208,
+            "warmup_samples_ms": [
+              1443.1617,
+              1242.009
+            ],
+            "peak_bytes": 1753665536
+          },
+          "tpot": {
+            "samples_ms": [
+              86.6938625,
+              85.7193625,
+              85.9718203125,
+              85.6503828125,
+              86.316928125,
+              89.0529984375,
+              87.3889671875,
+              86.863021875,
+              85.9959171875,
+              85.5264
+            ],
+            "mean_ms": 86.51796609375,
+            "sd_ms": 1.0708217631012118,
+            "cv": 0.012376871665485987,
+            "upper95_ms": 87.13870134645494,
+            "warmup_samples_ms": [
+              86.72788125,
+              85.9979921875
+            ],
+            "peak_bytes": 1754083328
+          },
+          "peak_bytes": 1754083328
+        },
+        "1024": {
+          "depth": 1024,
+          "ttft": {
+            "samples_ms": [
+              9423.9252,
+              9529.99,
+              9301.1987,
+              9376.2366,
+              9480.9828,
+              9453.4015,
+              9450.7846,
+              9416.3168,
+              9312.2197,
+              9499.4984
+            ],
+            "mean_ms": 9424.45543,
+            "sd_ms": 75.77458612342039,
+            "cv": 0.008040208443472939,
+            "upper95_ms": 9468.380533585598,
+            "warmup_samples_ms": [
+              9650.3955,
+              9450.2324
+            ],
+            "peak_bytes": 1860251648
+          },
+          "tpot": {
+            "samples_ms": [
+              90.07125625,
+              89.4115796875,
+              90.8366828125,
+              92.9699453125,
+              90.4767390625,
+              90.10256875,
+              90.0231890625,
+              90.6808328125,
+              90.681040625,
+              90.30975625
+            ],
+            "mean_ms": 90.55635906250001,
+            "sd_ms": 0.9450580194853532,
+            "cv": 0.010436130927405052,
+            "upper95_ms": 91.10419143643973,
+            "warmup_samples_ms": [
+              90.524721875,
+              90.7581140625
+            ],
+            "peak_bytes": 1867350016
+          },
+          "peak_bytes": 1867350016
+        }
+      },
+      "runtime_version": {
+        "build_commit": "441d04598",
+        "build_number": 12900
+      },
+      "peak_bytes": 1867350016
+    }
+  ],
+  "references": {
+    "train": {
+      "path": "data/ref_train.kld",
+      "split": "train",
+      "bytes": 1549828980,
+      "sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+      "cache_hit": false,
+      "model_sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+      "runtime_sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc",
+      "raw_sha256": "fc1dd2874bf42e945db9bd38e856ae18010f5c088e7446c706c5ba2f39310ee3",
+      "chunks": 20,
+      "context": 512,
+      "threads": 8,
+      "vocab": 151936
+    },
+    "test": {
+      "path": "data/ref_test.kld",
+      "split": "test",
+      "bytes": 1549828980,
+      "sha256": "9634bd5a1a126e430fe0c9a152cc56cd58564b7aa70c2ad493b9c46faeab7666",
+      "cache_hit": false,
+      "model_sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+      "runtime_sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc",
+      "raw_sha256": "bbf94c53a05abe9ee670d3b6343608095822c85e26de37c70b24fc571964574a",
+      "chunks": 20,
+      "context": 512,
+      "threads": 8,
+      "vocab": 151936
+    }
+  },
+  "kl": [
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q4_k.gguf",
+      "split": "train",
+      "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+      "mean_kl": {
+        "mean": 0.037073,
+        "error": 0.000763
+      },
+      "ppl_q": {
+        "mean": 13.792371,
+        "error": 0.549436
+      },
+      "same_top_p_percent": {
+        "mean": 89.902,
+        "error": 0.422
+      }
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q5_k.gguf",
+      "split": "train",
+      "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+      "mean_kl": {
+        "mean": 0.011023,
+        "error": 0.00032
+      },
+      "ppl_q": {
+        "mean": 13.237423,
+        "error": 0.523478
+      },
+      "same_top_p_percent": {
+        "mean": 94.451,
+        "error": 0.321
+      }
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q6_k.gguf",
+      "split": "train",
+      "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+      "mean_kl": {
+        "mean": 0.004471,
+        "error": 8.8e-05
+      },
+      "ppl_q": {
+        "mean": 13.116755,
+        "error": 0.517363
+      },
+      "same_top_p_percent": {
+        "mean": 96.392,
+        "error": 0.261
+      }
+    },
+    {
+      "path": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\m1-foundation\\2026-12-01T17-48-30.103558+00-00\\q8_0.gguf",
+      "split": "train",
+      "reference_sha256": "a6891adc9be1c4468e05b84fef104e76af58cf3e69197bda4ddf861d78d78403",
+      "mean_kl": {
+        "mean": 0.00155,
+        "error": 2.1e-05
+      },
+      "ppl_q": {
+        "mean": 13.113531,
+        "error": 0.517925
+      },
+      "same_top_p_percent": {
+        "mean": 97.627,
+        "error": 0.213
+      }
+    }
+  ],
+  "runner_pid": 2172,
+  "finished_at": "2026-12-01T18:24:04.796461+00:00",
+  "benchmark_environment": {
+    "other_apps_closed_confirmed_by_operator": true,
+    "ac_power": true,
+    "modern_standby_events_in_first_attempt": [
+      {
+        "time": "2026-12-01T20:55:28.7558539+03:00",
+        "event_id": 506,
+        "provider": "Microsoft-Windows-Kernel-Power"
+      },
+      {
+        "time": "2026-12-01T20:55:41.7080823+03:00",
+        "event_id": 507,
+        "provider": "Microsoft-Windows-Kernel-Power"
+      },
+      {
+        "time": "2026-12-01T20:55:41.7094615+03:00",
+        "event_id": 506,
+        "provider": "Microsoft-Windows-Kernel-Power"
+      },
+      {
+        "time": "2026-12-01T20:59:00.1861143+03:00",
+        "event_id": 507,
+        "provider": "Microsoft-Windows-Kernel-Power"
+      }
+    ],
+    "wakefulness_request": {
+      "started_at": "2026-12-01T18:00:24.088132+00:00",
+      "flags": "ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED",
+      "released": true,
+      "finished_at": "2026-12-01T18:24:05.876682+00:00"
+    },
+    "first_attempt_peak_1024_tpot_ms": 3156.1624171875
+  },
+  "checkpoint_recovery": {
+    "error": "Transient Windows reader lock during atomic manifest replacement",
+    "recovered": "Q4_K TRAIN KL preserved from successful raw output and saved parser result",
+    "replayed_measurements": 0
+  },
+  "post_run_validation": {
+    "model_free_tests": {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.0238729000002422,
+      "output": "runs/raw/m1-foundation/model-free-tests.txt",
+      "passed": 6
+    },
+    "benchmark_phases_checked": 20,
+    "latency_samples_checked": 200,
+    "warmup_samples_checked": 40,
+    "kl_rows_checked": 4,
+    "reference_sha256_checked": true,
+    "runtime_archive_sha256_checked": true
+  },
+  "wall_clock_span_seconds": 2134.662071
+}
