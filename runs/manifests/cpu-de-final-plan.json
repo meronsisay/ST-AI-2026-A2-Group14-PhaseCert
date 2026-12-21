@@ -1,0 +1,35 @@
+{
+  "frozen_at": "2026-12-12T14:40:32.800850+00:00",
+  "plan": {
+    "optimizer_sha256": "bf61d607f0b9a02bda19591b247678ab8fb6dd6dbd88ff134a43cedccf54b59d",
+    "saved_random_draw_sha256": "5274a39afa2f355126c11a2f7a019d34b1be8ea6aad2dab98e59c58f0d6ecf16",
+    "validation_inputs_sha256": "57af68b7767307a4919cab5da7b71f57fb5a25ebbd607dfbb24d0ae9c17dc18c",
+    "calibration_seeds": [
+      2026121201,
+      2026121202,
+      2026121203
+    ],
+    "fixed_prefix": "descriptive only, excluded from calibration statistics",
+    "optimizer_seed": 1,
+    "deployment_rule": "first mixed PhaseCert-DE proposal passing both packed-byte and measured working-set gates over frozen descending file budgets",
+    "working_set_cap_bytes": 1600000000,
+    "validation": "16 windows per PPL corpus and 128 items per accuracy task",
+    "paired_quality_and_runtime": "PhaseCert-DE versus same-draw activation control",
+    "paired_memory_ablation": "hard verified versus penalty only, independent deployments within draw",
+    "endpoint_directions": {
+      "PPL": "lower",
+      "accuracy": "higher",
+      "working_set": "lower",
+      "decode_speed": "higher",
+      "TTFT": "lower",
+      "TPOT": "lower",
+      "headroom": "higher"
+    },
+    "ties": "exact equality in saved endpoint units; omit zero differences from signed ranks",
+    "signed_rank": "exact two-sided sign permutations with averaged absolute ranks; no test without any nonzero differences",
+    "multiplicity": "Holm within the five quality endpoints and the seven deployment endpoints; separate memory-ablation headroom endpoint",
+    "oom": "exact McNemar among pairs where both independently tested artifacts have classifiable OOM outcomes",
+    "missing": "retain explicit missing, invalid, or no eligible outcome; omit only from paired endpoint statistics requiring both values",
+    "dispersion": "sample SD across independent random draws, descriptive range; exact 95% binomial intervals for deployment rates"
+  }
+}
