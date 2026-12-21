@@ -1,0 +1,923 @@
+{
+  "identity": {
+    "historical_manifest_sha256": "b8ab7d25890faa21ca11a287791cd9cd412ce4db8af68affec6c818840e496de",
+    "cap_bytes": 1600000000,
+    "parity": {
+      "layer_relative_rms": 2e-05,
+      "layer_max_abs": 0.005,
+      "logit_rms": 0.03,
+      "logit_max_abs": 0.25,
+      "logit_cosine": 0.9999,
+      "greedy_steps": 8
+    },
+    "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+    "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+    "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+    "preset": "FP32 activations, FP32 scales and zero offsets, native CPU packed INT4",
+    "backend": "openvino",
+    "openvino_projection_sha256": "cb71a7ff72c851016037e616393bcd15eef1321a1976f7600c63deb4a26dd550",
+    "openvino_version": "2025.4.1",
+    "dynamic_quantization_group_size": 0
+  },
+  "status": "complete",
+  "stages": {
+    "parity": {
+      "status": "complete",
+      "start": "2026-12-13T09:22:54.148834+00:00",
+      "end": "2026-12-13T09:26:08.849981+00:00",
+      "stage": "parity",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 196.5333025,
+      "available_ram_at_start_bytes": 3688943616,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "parity",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 8992,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.stderr",
+      "sha256": {
+        "stdout": "1e5ab1a087e59ce28958a56a018fac10199a5fae571255bb15aa0887ae7203f2",
+        "stderr": "5c0c3bbcc8581f92bad9fa52db3cce2bd68b5cb849ffead3e14139ede8a701f0",
+        "process": "5b11237889339fb7d637e38e02dcb281c09f409634d20a991b4503e3656c14d3"
+      },
+      "peak_working_set_bytes": 7577538560,
+      "peak_commit_bytes": 8760430592,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.process.json",
+      "measurement": {
+        "thresholds": {
+          "layer_relative_rms": 2e-05,
+          "layer_max_abs": 0.005,
+          "logit_rms": 0.03,
+          "logit_max_abs": 0.25,
+          "logit_cosine": 0.9999,
+          "greedy_steps": 8
+        },
+        "layers": {
+          "model.layers.0.self_attn.q_proj": [
+            {
+              "rows": 1,
+              "relative_rms": 2.134152481403362e-07,
+              "max_abs": 4.291534423828125e-06
+            },
+            {
+              "rows": 17,
+              "relative_rms": 2.7843384486914147e-07,
+              "max_abs": 1.52587890625e-05
+            }
+          ],
+          "model.layers.15.mlp.up_proj": [
+            {
+              "rows": 1,
+              "relative_rms": 3.592966493215499e-07,
+              "max_abs": 2.1457672119140625e-06
+            },
+            {
+              "rows": 17,
+              "relative_rms": 4.763414551689493e-07,
+              "max_abs": 4.857778549194336e-06
+            }
+          ],
+          "model.layers.27.mlp.down_proj": [
+            {
+              "rows": 1,
+              "relative_rms": 7.651582905054966e-07,
+              "max_abs": 8.821487426757812e-06
+            },
+            {
+              "rows": 17,
+              "relative_rms": 5.601405064226128e-07,
+              "max_abs": 7.152557373046875e-06
+            }
+          ],
+          "model.layers.8.self_attn.k_proj": [
+            {
+              "rows": 1,
+              "relative_rms": 3.310841236725537e-07,
+              "max_abs": 1.9073486328125e-06
+            },
+            {
+              "rows": 17,
+              "relative_rms": 2.828022047651757e-07,
+              "max_abs": 2.086162567138672e-06
+            }
+          ]
+        },
+        "logits": {
+          "dev-short-ledger": {
+            "prompt_tokens": 128,
+            "generation_matches": true,
+            "greedy_tokens": [
+              362,
+              2205,
+              6733,
+              7424,
+              279,
+              2400,
+              11,
+              2265
+            ],
+            "rms": 0.006741058272426175,
+            "max_abs": 0.03662109375,
+            "cosine": 0.9999821782112122
+          },
+          "dev-long-inventory": {
+            "prompt_tokens": 1024,
+            "generation_matches": true,
+            "greedy_tokens": [
+              576,
+              15444,
+              10834,
+              11469,
+              279,
+              17717,
+              3034,
+              11
+            ],
+            "rms": 0.00816305799624543,
+            "max_abs": 0.046875,
+            "cosine": 0.9999889135360718
+          }
+        },
+        "operator_counts": {
+          "aten::linear": 2
+        },
+        "fallback": "embedding, attention, normalization and tied LM head use their standard native operations",
+        "activation_dtype_at_operator": "torch.float32",
+        "packed_weight_dtype": "U4 in packed bytes",
+        "backend": "openvino",
+        "compressed_cpu_projections": 196,
+        "compressed_cpu_calls": 392,
+        "compressed_cpu_primitives": [
+          "brgemm_avx512_f32"
+        ]
+      }
+    },
+    "deployment": {
+      "start": "2026-12-13T09:26:10.744191+00:00",
+      "end": "2026-12-13T09:30:39.643908+00:00",
+      "stage": "deployment",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 270.4260635999999,
+      "available_ram_at_start_bytes": 7380226048,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "deployment",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 11696,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.stderr",
+      "sha256": {
+        "stdout": "18cf06788944c56be34bca6ec23b69da3ed7e36ad287bd38c8ee654e83c4e696",
+        "stderr": "5f8fbe6ce57b63f95f4c55d0ce9b42153b8f2921f9ece7ba28fb591ae4686596",
+        "process": "a5e1fe0d80ffeb595fd27c96662b5c5fe5539ce9f61465851bbf8c2f70a35564"
+      },
+      "peak_working_set_bytes": 6968147968,
+      "peak_commit_bytes": 8777551872,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.process.json",
+      "measurement": {
+        "requests": 10,
+        "workloads": {
+          "short": {
+            "ttft_ms": 2052.149575,
+            "tpot_ms": 216.25586825396823,
+            "decode_tokens_per_second": 4.62451854454822
+          },
+          "long": {
+            "ttft_ms": 13636.34035,
+            "tpot_ms": 247.42122182539683,
+            "decode_tokens_per_second": 4.042500820471919
+          }
+        }
+      },
+      "working_set_headroom_bytes": -5368147968,
+      "cap_status": "completed over cap",
+      "status": "complete"
+    },
+    "wikitext2": {
+      "status": "complete",
+      "start": "2026-12-13T09:30:41.280149+00:00",
+      "end": "2026-12-13T09:34:00.682634+00:00",
+      "stage": "wikitext2",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 201.46217439999964,
+      "available_ram_at_start_bytes": 8392630272,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "wikitext2",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 30856,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.stderr",
+      "sha256": {
+        "stdout": "fdd938d0b0e850b42fb3f6b668687c3203e4e7217f8bcae12f228b897daed5c8",
+        "stderr": "1f1efeff65c7a3e2304aa203896ecaae8353ea7ea946210fbe8e1ff6bb8bad3c",
+        "process": "d9357d3de1d2dd27d8d862f59c86abf0326dc4b958d1b6b751107a99a74436e5"
+      },
+      "peak_working_set_bytes": 5667946496,
+      "peak_commit_bytes": 6343688192,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.process.json",
+      "measurement": {
+        "ppl": 11.62427086323612,
+        "windows": 16
+      }
+    },
+    "c4": {
+      "status": "complete",
+      "start": "2026-12-13T09:34:02.832058+00:00",
+      "end": "2026-12-13T09:37:17.350497+00:00",
+      "stage": "c4",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 196.46921229999862,
+      "available_ram_at_start_bytes": 7533387776,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "c4",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 2084,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.stderr",
+      "sha256": {
+        "stdout": "f7936939a6be753d1477ba0af9ad0f11d091977ba02789cb27a6311f008a820a",
+        "stderr": "7d4db35d2576e8722e022817eeadfbb1c8c545cdf0a43732ee700ee1f687048f",
+        "process": "c6b4072a6401bb1d6749481142a31b865336af5837ca32cfe81ca3c371ddc1fa"
+      },
+      "peak_working_set_bytes": 5682638848,
+      "peak_commit_bytes": 6344286208,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.process.json",
+      "measurement": {
+        "ppl": 25.97430873723206,
+        "windows": 16
+      }
+    },
+    "piqa": {
+      "status": "complete",
+      "start": "2026-12-13T09:37:19.385896+00:00",
+      "end": "2026-12-13T09:41:49.448311+00:00",
+      "stage": "piqa",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 271.7205560000002,
+      "available_ram_at_start_bytes": 7407030272,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "piqa",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 12412,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.stderr",
+      "sha256": {
+        "stdout": "7ee50f531f47bef4dc9366dc66cad0af406fb3ee0e00a84616982f155767794f",
+        "stderr": "f628e5c1620a150b857c87c44c6c6681f31b830501e397e245bc289715c7c8d7",
+        "process": "99d6fbbb5bd6ac6ef6d952fb9c05789b383d48ce68ad617e0953c425f2138774"
+      },
+      "peak_working_set_bytes": 3984752640,
+      "peak_commit_bytes": 4678590464,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.process.json",
+      "measurement": {
+        "correct": 97,
+        "accuracy": 0.7578125,
+        "items": 128
+      }
+    },
+    "hellaswag": {
+      "status": "complete",
+      "start": "2026-12-13T09:41:51.185620+00:00",
+      "end": "2026-12-13T09:56:19.045071+00:00",
+      "stage": "hellaswag",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 869.621707600003,
+      "available_ram_at_start_bytes": 6674657280,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "hellaswag",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 30740,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.stderr",
+      "sha256": {
+        "stdout": "db0e27a9aced109366f5232e1b2f76ce3df35840d1d926d12eabcf72c913f2af",
+        "stderr": "340bf8f9de44ff4195e44c24ae54446cd64adc827a2c34fe4d9e302f1d704fc3",
+        "process": "f40b93d0b899459fffcdebfb63b053f3c142832ca98a3ac2a7154b1a8ced7809"
+      },
+      "peak_working_set_bytes": 4010135552,
+      "peak_commit_bytes": 5190488064,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.process.json",
+      "measurement": {
+        "correct": 87,
+        "accuracy": 0.6796875,
+        "items": 128
+      }
+    },
+    "arc_easy": {
+      "status": "complete",
+      "start": "2026-12-13T09:56:20.906193+00:00",
+      "end": "2026-12-13T10:03:07.072959+00:00",
+      "stage": "arc_easy",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "wall_seconds": 407.6001483,
+      "available_ram_at_start_bytes": 7217598464,
+      "command": [
+        "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "-B",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+        "--worker",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+        "arc_easy",
+        "--backend",
+        "openvino"
+      ],
+      "pid": 10860,
+      "exit_code": 0,
+      "sleep_events": [],
+      "interruption": null,
+      "stdout": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.stdout",
+      "stderr": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.stderr",
+      "sha256": {
+        "stdout": "4abf36df122cb6b193d93b5f7b8b13aac69a42e063893ae71e76b302d62aeed8",
+        "stderr": "dc265f894469a54060bbfabc978cdd778aef5e8d36d7fc99042faba6358f3700",
+        "process": "6598e6e82258bb5f0738f4ac927fd5fca9a5e743e35ac4130feb60166ec1018d"
+      },
+      "peak_working_set_bytes": 3651207168,
+      "peak_commit_bytes": 4310118400,
+      "backend": "openvino",
+      "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "process_receipt": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.process.json",
+      "measurement": {
+        "correct": 96,
+        "accuracy": 0.75,
+        "items": 128
+      }
+    }
+  },
+  "attempts": {
+    "parity": [
+      {
+        "status": "failed",
+        "start": "2026-12-13T09:17:34.922925+00:00",
+        "end": "2026-12-13T09:19:55.261356+00:00",
+        "stage": "parity",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 141.93934799999988,
+        "available_ram_at_start_bytes": 4305846272,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "parity",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 12108,
+        "exit_code": 3221225477,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-17-34.922925+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-17-34.922925+00-00.stderr",
+        "sha256": {
+          "stdout": "336f20ce7ff1827f644d0e37423e01d2a2b1189410ca2e303e6f1ad6116b88d0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reason": "Packed worker failed or was interrupted"
+      },
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:22:54.148834+00:00",
+        "end": "2026-12-13T09:26:08.849981+00:00",
+        "stage": "parity",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 196.5333025,
+        "available_ram_at_start_bytes": 3688943616,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "parity",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 8992,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.stderr",
+        "sha256": {
+          "stdout": "1e5ab1a087e59ce28958a56a018fac10199a5fae571255bb15aa0887ae7203f2",
+          "stderr": "5c0c3bbcc8581f92bad9fa52db3cce2bd68b5cb849ffead3e14139ede8a701f0",
+          "process": "5b11237889339fb7d637e38e02dcb281c09f409634d20a991b4503e3656c14d3"
+        },
+        "peak_working_set_bytes": 7577538560,
+        "peak_commit_bytes": 8760430592,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/parity-2026-12-13T09-22-54.148834+00-00.process.json",
+        "measurement": {
+          "thresholds": {
+            "layer_relative_rms": 2e-05,
+            "layer_max_abs": 0.005,
+            "logit_rms": 0.03,
+            "logit_max_abs": 0.25,
+            "logit_cosine": 0.9999,
+            "greedy_steps": 8
+          },
+          "layers": {
+            "model.layers.0.self_attn.q_proj": [
+              {
+                "rows": 1,
+                "relative_rms": 2.134152481403362e-07,
+                "max_abs": 4.291534423828125e-06
+              },
+              {
+                "rows": 17,
+                "relative_rms": 2.7843384486914147e-07,
+                "max_abs": 1.52587890625e-05
+              }
+            ],
+            "model.layers.15.mlp.up_proj": [
+              {
+                "rows": 1,
+                "relative_rms": 3.592966493215499e-07,
+                "max_abs": 2.1457672119140625e-06
+              },
+              {
+                "rows": 17,
+                "relative_rms": 4.763414551689493e-07,
+                "max_abs": 4.857778549194336e-06
+              }
+            ],
+            "model.layers.27.mlp.down_proj": [
+              {
+                "rows": 1,
+                "relative_rms": 7.651582905054966e-07,
+                "max_abs": 8.821487426757812e-06
+              },
+              {
+                "rows": 17,
+                "relative_rms": 5.601405064226128e-07,
+                "max_abs": 7.152557373046875e-06
+              }
+            ],
+            "model.layers.8.self_attn.k_proj": [
+              {
+                "rows": 1,
+                "relative_rms": 3.310841236725537e-07,
+                "max_abs": 1.9073486328125e-06
+              },
+              {
+                "rows": 17,
+                "relative_rms": 2.828022047651757e-07,
+                "max_abs": 2.086162567138672e-06
+              }
+            ]
+          },
+          "logits": {
+            "dev-short-ledger": {
+              "prompt_tokens": 128,
+              "generation_matches": true,
+              "greedy_tokens": [
+                362,
+                2205,
+                6733,
+                7424,
+                279,
+                2400,
+                11,
+                2265
+              ],
+              "rms": 0.006741058272426175,
+              "max_abs": 0.03662109375,
+              "cosine": 0.9999821782112122
+            },
+            "dev-long-inventory": {
+              "prompt_tokens": 1024,
+              "generation_matches": true,
+              "greedy_tokens": [
+                576,
+                15444,
+                10834,
+                11469,
+                279,
+                17717,
+                3034,
+                11
+              ],
+              "rms": 0.00816305799624543,
+              "max_abs": 0.046875,
+              "cosine": 0.9999889135360718
+            }
+          },
+          "operator_counts": {
+            "aten::linear": 2
+          },
+          "fallback": "embedding, attention, normalization and tied LM head use their standard native operations",
+          "activation_dtype_at_operator": "torch.float32",
+          "packed_weight_dtype": "U4 in packed bytes",
+          "backend": "openvino",
+          "compressed_cpu_projections": 196,
+          "compressed_cpu_calls": 392,
+          "compressed_cpu_primitives": [
+            "brgemm_avx512_f32"
+          ]
+        }
+      }
+    ],
+    "deployment": [
+      {
+        "start": "2026-12-13T09:26:10.744191+00:00",
+        "end": "2026-12-13T09:30:39.643908+00:00",
+        "stage": "deployment",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 270.4260635999999,
+        "available_ram_at_start_bytes": 7380226048,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "deployment",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 11696,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.stderr",
+        "sha256": {
+          "stdout": "18cf06788944c56be34bca6ec23b69da3ed7e36ad287bd38c8ee654e83c4e696",
+          "stderr": "5f8fbe6ce57b63f95f4c55d0ce9b42153b8f2921f9ece7ba28fb591ae4686596",
+          "process": "a5e1fe0d80ffeb595fd27c96662b5c5fe5539ce9f61465851bbf8c2f70a35564"
+        },
+        "peak_working_set_bytes": 6968147968,
+        "peak_commit_bytes": 8777551872,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/deployment-2026-12-13T09-26-10.744191+00-00.process.json",
+        "measurement": {
+          "requests": 10,
+          "workloads": {
+            "short": {
+              "ttft_ms": 2052.149575,
+              "tpot_ms": 216.25586825396823,
+              "decode_tokens_per_second": 4.62451854454822
+            },
+            "long": {
+              "ttft_ms": 13636.34035,
+              "tpot_ms": 247.42122182539683,
+              "decode_tokens_per_second": 4.042500820471919
+            }
+          }
+        },
+        "working_set_headroom_bytes": -5368147968,
+        "cap_status": "completed over cap",
+        "status": "complete"
+      }
+    ],
+    "wikitext2": [
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:30:41.280149+00:00",
+        "end": "2026-12-13T09:34:00.682634+00:00",
+        "stage": "wikitext2",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 201.46217439999964,
+        "available_ram_at_start_bytes": 8392630272,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "wikitext2",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 30856,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.stderr",
+        "sha256": {
+          "stdout": "fdd938d0b0e850b42fb3f6b668687c3203e4e7217f8bcae12f228b897daed5c8",
+          "stderr": "1f1efeff65c7a3e2304aa203896ecaae8353ea7ea946210fbe8e1ff6bb8bad3c",
+          "process": "d9357d3de1d2dd27d8d862f59c86abf0326dc4b958d1b6b751107a99a74436e5"
+        },
+        "peak_working_set_bytes": 5667946496,
+        "peak_commit_bytes": 6343688192,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/wikitext2-2026-12-13T09-30-41.280149+00-00.process.json",
+        "measurement": {
+          "ppl": 11.62427086323612,
+          "windows": 16
+        }
+      }
+    ],
+    "c4": [
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:34:02.832058+00:00",
+        "end": "2026-12-13T09:37:17.350497+00:00",
+        "stage": "c4",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 196.46921229999862,
+        "available_ram_at_start_bytes": 7533387776,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "c4",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 2084,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.stderr",
+        "sha256": {
+          "stdout": "f7936939a6be753d1477ba0af9ad0f11d091977ba02789cb27a6311f008a820a",
+          "stderr": "7d4db35d2576e8722e022817eeadfbb1c8c545cdf0a43732ee700ee1f687048f",
+          "process": "c6b4072a6401bb1d6749481142a31b865336af5837ca32cfe81ca3c371ddc1fa"
+        },
+        "peak_working_set_bytes": 5682638848,
+        "peak_commit_bytes": 6344286208,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/c4-2026-12-13T09-34-02.832058+00-00.process.json",
+        "measurement": {
+          "ppl": 25.97430873723206,
+          "windows": 16
+        }
+      }
+    ],
+    "piqa": [
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:37:19.385896+00:00",
+        "end": "2026-12-13T09:41:49.448311+00:00",
+        "stage": "piqa",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 271.7205560000002,
+        "available_ram_at_start_bytes": 7407030272,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "piqa",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 12412,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.stderr",
+        "sha256": {
+          "stdout": "7ee50f531f47bef4dc9366dc66cad0af406fb3ee0e00a84616982f155767794f",
+          "stderr": "f628e5c1620a150b857c87c44c6c6681f31b830501e397e245bc289715c7c8d7",
+          "process": "99d6fbbb5bd6ac6ef6d952fb9c05789b383d48ce68ad617e0953c425f2138774"
+        },
+        "peak_working_set_bytes": 3984752640,
+        "peak_commit_bytes": 4678590464,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/piqa-2026-12-13T09-37-19.385896+00-00.process.json",
+        "measurement": {
+          "correct": 97,
+          "accuracy": 0.7578125,
+          "items": 128
+        }
+      }
+    ],
+    "hellaswag": [
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:41:51.185620+00:00",
+        "end": "2026-12-13T09:56:19.045071+00:00",
+        "stage": "hellaswag",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 869.621707600003,
+        "available_ram_at_start_bytes": 6674657280,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "hellaswag",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 30740,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.stderr",
+        "sha256": {
+          "stdout": "db0e27a9aced109366f5232e1b2f76ce3df35840d1d926d12eabcf72c913f2af",
+          "stderr": "340bf8f9de44ff4195e44c24ae54446cd64adc827a2c34fe4d9e302f1d704fc3",
+          "process": "f40b93d0b899459fffcdebfb63b053f3c142832ca98a3ac2a7154b1a8ced7809"
+        },
+        "peak_working_set_bytes": 4010135552,
+        "peak_commit_bytes": 5190488064,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/hellaswag-2026-12-13T09-41-51.185620+00-00.process.json",
+        "measurement": {
+          "correct": 87,
+          "accuracy": 0.6796875,
+          "items": 128
+        }
+      }
+    ],
+    "arc_easy": [
+      {
+        "status": "complete",
+        "start": "2026-12-13T09:56:20.906193+00:00",
+        "end": "2026-12-13T10:03:07.072959+00:00",
+        "stage": "arc_easy",
+        "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+        "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+        "wall_seconds": 407.6001483,
+        "available_ram_at_start_bytes": 7217598464,
+        "command": [
+          "C:\\Users\\tselo\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+          "-B",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\evaluate_cpu_gptq_packed.py",
+          "--worker",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\recovery\\4f5a0e31008e2966e8f787964bcc4e1105e03dc3",
+          "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\runs\\raw\\cpu-feasibility\\quant-backend\\validation\\workloads.json",
+          "arc_easy",
+          "--backend",
+          "openvino"
+        ],
+        "pid": 10860,
+        "exit_code": 0,
+        "sleep_events": [],
+        "interruption": null,
+        "stdout": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.stdout",
+        "stderr": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.stderr",
+        "sha256": {
+          "stdout": "4abf36df122cb6b193d93b5f7b8b13aac69a42e063893ae71e76b302d62aeed8",
+          "stderr": "dc265f894469a54060bbfabc978cdd778aef5e8d36d7fc99042faba6358f3700",
+          "process": "6598e6e82258bb5f0738f4ac927fd5fca9a5e743e35ac4130feb60166ec1018d"
+        },
+        "peak_working_set_bytes": 3651207168,
+        "peak_commit_bytes": 4310118400,
+        "backend": "openvino",
+        "snapshot_sha256": "8917a0c73051fd3d1c41d4e1584a6283d0bf1282bf6bbbff1f1ebf01f4cf216b",
+        "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+        "process_receipt": "runs/raw/cpu-gptq-packed-ov/arc_easy-2026-12-13T09-56-20.906193+00-00.process.json",
+        "measurement": {
+          "correct": 96,
+          "accuracy": 0.75,
+          "items": 128
+        }
+      }
+    ]
+  },
+  "prior_identities": [
+    {
+      "historical_manifest_sha256": "b8ab7d25890faa21ca11a287791cd9cd412ce4db8af68affec6c818840e496de",
+      "cap_bytes": 1600000000,
+      "parity": {
+        "layer_relative_rms": 2e-05,
+        "layer_max_abs": 0.005,
+        "logit_rms": 0.03,
+        "logit_max_abs": 0.25,
+        "logit_cosine": 0.9999,
+        "greedy_steps": 8
+      },
+      "packed_loader_sha256": "ecfa9296681b134da992d857761ee21158ae7e8df42c7a5ce242551a65c637cc",
+      "evaluator_sha256": "08232d949b0888f2160256c60bb4828a6d8ff7b45271e29dd6fcd04c9e3a076d",
+      "workloads_sha256": "5b9cc94dbff25e5491e55760e045e28a5ff63020af335ed75aa016449f826afe",
+      "preset": "FP32 activations, FP32 scales and zero offsets, native CPU packed INT4",
+      "backend": "openvino",
+      "openvino_projection_sha256": "22ef6a012e3a0fb99162b667f257eb1a751ec6eb3141a413554f31ac0047f7ff",
+      "openvino_version": "2025.4.1",
+      "dynamic_quantization_group_size": 0
+    }
+  ]
+}
