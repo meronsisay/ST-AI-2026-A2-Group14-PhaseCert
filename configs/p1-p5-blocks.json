@@ -1,0 +1,26 @@
+{
+  "selection_mode": "memory",
+  "reference_format": "q5_k",
+  "quality_profile_base_format": "q8_0",
+  "objective": "minimize additive isolated TRAIN KL differences from Q8_0, using SciPy HiGHS MILP",
+  "request_protocol": "M3 pinned development SSE protocol, measured means for comparison only",
+  "calibration": "WikiText-2 raw v1 TRAIN first 20 chunks of 512 tokens; TRAIN also used for in-sample evaluation",
+  "quantization": "pure data-free llama-quantize; no importance matrix",
+  "targets": {
+    "packed_file_bytes_cap": 1403208736,
+    "peak_commit_bytes": 1722191872,
+    "commit_observation": "post_exit_lifetime_max"
+  },
+  "required_visits_per_map": 2,
+  "candidate_budget": 4,
+  "packed_budget_reductions_bytes": [
+    0,
+    33554432,
+    67108864,
+    100663296
+  ],
+  "selection": "first genuinely mixed map that passes final memory validation in increasing reduction order",
+  "changes_from_m3": "identical development request workload, runtime and numeric caps; use post-exit lifetime peak including anything later than the final response; latency and TRAIN measurements are descriptive for this memory-only acceptance test",
+  "fp16_timing": "not scheduled; quantized-row experiment",
+  "held_out": "sealed, P6 pending"
+}
