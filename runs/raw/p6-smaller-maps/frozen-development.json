@@ -1,0 +1,2649 @@
+{
+  "starting_scenario": {
+    "repeatability_flags": [
+      [],
+      []
+    ],
+    "driver": {
+      "workload": "long",
+      "metric": "ttft_ms",
+      "proportional_violations": [
+        0.08042820912400607,
+        0.061988375413477084
+      ],
+      "severity": 0.07120829226874158
+    },
+    "start_passes": false
+  },
+  "rules": {
+    "start": "df72bbc3baa46f52ff0e9097bcf5fa33e396cc4bb059453c06c3cdb12d6cd5f3",
+    "start_file_bytes": 1368114208,
+    "reference": "uniform q5_k",
+    "pool_limit": 48,
+    "moves": "One block to any eligible format or two or three distinct blocks by one adjacent format step. Keep only mixed maps with encoded size strictly below start and within the original packed-file cap.",
+    "pool": "Deduplicate by map SHA. Shortlist by one per sorted format-transition pattern per cycle, taking lowest additive TRAIN KL then map SHA within each pattern and cycle.",
+    "order": {
+      "quality": "Isolated block TRAIN KL sum, then map SHA.",
+      "guided": "Sum seven M2 matrix-type prefill differences from the block's former depth group. Use as a heuristic for the failing workload, then predicted KL, then map SHA.",
+      "shared_coverage": "Within each arm's ranking, visit one representative per distinct format-transition pattern before repeating a pattern. Retain ranked order within each coverage cycle."
+    },
+    "search_slots_per_arm": 5,
+    "confirmation_slots_per_arm": 1,
+    "probes": 0,
+    "budget": "Every scheduled initial map charges one slot per arm, including failed gates, skips and invalid receipts. Matching maps share the same physical first visit and count once per arm. A confirmation is a fresh process and counts once for each nominating arm, even when shared. Resuming a slot adds no new charge. One retry for an invalid receipt belongs to the same slot. Retain valid slow visits.",
+    "skip": "After tensor readback, skip an equal/larger or byte-mismatched physical GGUF. Charge its slot with no replacement.",
+    "schedule": "Alternate arm priority by round and bracket candidate visits with shared uniform controls. Controls have no candidate budget charge and use the frozen gates diagnostically.",
+    "score": "After initial timing, score all timing/memory/repeatability passes and each arm's closest valid miss. Distance is worst proportional latency excess, then map SHA.",
+    "nominate": "Each arm nominates its lowest measured TRAIN KL provisional pass, then map SHA. Both first and confirmation visits must pass every latency, memory and repeatability gate, and the map must meet the unchanged measured TRAIN KL limit. The confirmation slot cannot be reused for search.",
+    "held_out": {
+      "authorized": false,
+      "missing": [
+        "fixed reserved short and long prompts or prompt IDs",
+        "held-out visit/repetition and aggregation rules",
+        "an authorized mapping from held-out workloads to acceptance limits"
+      ],
+      "quality": "No authorized held-out quality role for this follow-up."
+    }
+  },
+  "frozen_targets": {
+    "latency": {
+      "short": {
+        "ttft_ms": 447.058225,
+        "tpot_ms": 57.77338611111111
+      },
+      "long": {
+        "ttft_ms": 2862.893225,
+        "tpot_ms": 61.07972103174603
+      }
+    },
+    "peak_commit_bytes": 1722191872,
+    "packed_file_bytes_cap": 1403208736,
+    "train_kl": 0.014023,
+    "uniform_visits": [
+      "uniform-1",
+      "uniform-2"
+    ],
+    "rule": {
+      "uniform": "q5_k",
+      "uniform_visits": 2,
+      "start_visits": 2,
+      "memory_headroom_bytes": 67108864,
+      "packed_tolerance_bytes": 4194304,
+      "quality_tolerance_kl": 0.003,
+      "candidate_pool": 48,
+      "evaluations_per_arm": 6,
+      "decode_probes": 3,
+      "allocation_retry": "up to three 32 MiB packed-budget reductions if either start visit exceeds the measured commit cap",
+      "same_prompt_relative_spread_limit": 0.2,
+      "reference_drift_flag": 0.1,
+      "target_rule": "maximum of two uniform Q5_K visit means for each latency metric",
+      "memory_rule": "maximum live lifetime commit across two uniform Q5_K visits plus 64 MiB",
+      "quality_rule": "measured uniform TRAIN KL plus 0.003",
+      "packed_budget_rule": "uniform Q5_K file bytes, including the fixed tensors and GGUF overhead once",
+      "violation_rule": "the same metric must exceed its target on both starting visits",
+      "retry": "one retry of a failed instrument/invalid power or sleep receipt. No valid slow sample is dropped",
+      "repeatability": "flag pair spread above 20% of their mean for either repeat of a prompt; a flagged candidate cannot pass",
+      "drift": "fresh same-start references bracket each paired round. Flag >10% change, retain raw results and disclose drift"
+    },
+    "frozen_at": "2026-12-05T18:53:06.485532+00:00",
+    "commit_observation": "post_exit_lifetime_max"
+  },
+  "request_protocol": {
+    "instrumentation_revision": 3,
+    "workloads": {
+      "dev-short-ledger": {
+        "workload": "short",
+        "tokens": 128,
+        "source": "A local library records the date, title and shelf number for each returned book. ",
+        "suffix": "\nContinue the report in English using ordinary ASCII text.\nReport:"
+      },
+      "dev-short-route": {
+        "workload": "short",
+        "tokens": 128,
+        "source": "The morning route visits the depot, the market, the bridge and the train station in that order. ",
+        "suffix": "\nContinue the report in English using ordinary ASCII text.\nReport:"
+      },
+      "dev-long-inventory": {
+        "workload": "long",
+        "tokens": 1024,
+        "source": "The inventory sheet lists the crate ID, unit count, unit weight and storage bay for each delivery. ",
+        "suffix": "\nContinue the report in English using ordinary ASCII text.\nReport:"
+      },
+      "dev-long-garden": {
+        "workload": "long",
+        "tokens": 1024,
+        "source": "The garden log describes soil moisture, seed varieties, shading, harvest dates and weekly watering. ",
+        "suffix": "\nContinue the report in English using ordinary ASCII text.\nReport:"
+      }
+    },
+    "generated_tokens": 64,
+    "context": 1280,
+    "repeats_per_prompt": 2,
+    "warmup": "one full request for the first short and first long prompt in every fresh process",
+    "request_boundary": "client perf_counter_ns immediately before HTTP POST on an already connected socket",
+    "first_token_boundary": "client clock upon reading the first SSE data line with one token ID",
+    "tpot": "elapsed between first and last token arrival divided by observed token intervals",
+    "statistic": "mean of four request observations per workload",
+    "seed": 307,
+    "temperature": 0,
+    "ignore_eos": true,
+    "speculative_decoding": "none",
+    "cache": "erase slot 0 before every request, cache_prompt false, cache RAM and reuse disabled",
+    "memory": "fresh process lifetime through last measured response, read live and cross-check after exit"
+  },
+  "prompt_ids_sha256": "ad35c87ada659b6a38f0510454f63e9855c41e4a8af4c16a1248db6599d9fcad",
+  "source_sha256": {
+    "paper/draft.md": "595236df0941fc97a0b6eebd08240556282159a159257fdfad4b1af62a347873",
+    "runs/evidence/m1-foundation.md": "d9f43a5314a10d3b0afdf9c531c98caba5d0aba418c92cd1cc039f6f3e3cdca5",
+    "runs/evidence/m2-timing-table.csv": "d5d1deaf10b2d061a611472e0405072b30f72da80a706ed54831cbf5bc77a62b",
+    "runs/evidence/m2.md": "b6203c0f76720ef8b585d1f7202ee1d8ef822c129efeb15d1a2c81a384ea1ad8",
+    "runs/evidence/m3-comparison.csv": "03bcadb6f155c86c834ae8b8a169b5e3e1474c325a674cc215057f9194f4cb09",
+    "runs/evidence/m3.md": "8e93f8c6751c7da5659627d05342c44e2f0024c6f2e58e55d08e1951bdf857ee",
+    "runs/evidence/p1-p5-blocks-comparison.csv": "0a2e0b5c275c8750fccd2f917ec35400b38614084bc7e1b78f85940ef272cc32",
+    "runs/evidence/p1-p5-blocks.md": "d8acef1a69d7ab098c8052b0d48a0f3379987efde59a5baa97570dbd1b0a28a0",
+    "runs/manifests/m1-foundation.json": "78f3c566434bd91195729b6f7a71f5c89d7e60307337eb1915b586b66db4e433",
+    "runs/manifests/m2.json": "a1230aa7314694054f735d249255ae28c886065d263a73a75f263c5a8c8eaaf7",
+    "runs/manifests/m3.json": "3aa8d386122c6317c377ec54f22b6ce99f4a28858a927bd04688f9f5dfa2d0a1",
+    "runs/manifests/p1-p5-block-kl-ablation.json": "424206c3fa5de1ca9b5a8bf3dbe02fad113c1cc88db572e2d4bbd9e3b3479387",
+    "runs/manifests/p1-p5-blocks.json": "8fb75a861e15f2d2c9bfc48f765ba08a6e8b330aade88dd48f02e277fe21b76e",
+    "runs/manifests/p6-followup.json": "7c9b0e3babb098f6ec8327ee1ed369f555634ee70b63fad56e4b06f39fbb8bc7",
+    "runs/evidence/p6-followup.md": "425fa2436ab6bba8fc5c53d3e4e764dc9f9faf7331306072dd08fb2766340df9",
+    "runs/evidence/p6-followup-comparison.csv": "18f3d6d955c0751149cccf4907972c0f8c71c1eca8e675d7acf3ba64e81fc9c9",
+    "runs/raw/p6-followup/frozen-development.json": "e4418e6424e574cec4443570756ade13bd081b8d234b99b0a8c79ef640094967"
+  },
+  "pool": [
+    {
+      "map_id": "90faedace231e54f1a764838079ada9c61af59f3d56e5f1080f6b1a99ba41d77",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014887,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "156261edacb42f69044fc812ded2570a59a906a32574e154a097adb9faeb26b0",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014908,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "27163ed2a19aef282cf62d6ab2e932b3ebfba6614b68e47f4a9f82722de7e7e7",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015045,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "b1762e822851c61fa73ad60c5ee7291eea7f022146d0ad2781f88362747219db",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015538999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "e4b36fd801634be8723c63024e91508ad23080b2a07041f02df9017f4d99215d",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016195,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "03661b82a865686d9d5dfa0a4d6ab37227dd3f5c703efcd01c6c5c81b8cbe54d",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014901,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "51903277e3bfa0b1b93b441020b4ebf731d53e2aaf1d779455766a6c70d8c0ac",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014911999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "9a41bffa864f530d219db88a8443a6d2d6feb90888d9d9e45a9618ac14f54826",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015049,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "cbe57e61bab88a8a82ce344a0c179cf8f2399a17b87f1072be3c09e219a38178",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015543,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "4dd2ff8bdcc2d31cb3a85e702b312ac71c6affa9fb4ff3c535c04572226ff386",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016196000000000002,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "a4f7fa9ab4f0ab4f62b14c0f47e65d14463ff3e8632b4d50d89b1e10fdeff110",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014905,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "53b754eb4df1244c156fd90caae9bc2c5cfd4efd43289740d977caaaf9607a97",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014913,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "4067a69eca7a2cde9d583f2c0e04b8dc15521b4787bfdaf5cd6906903534fea1",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.01505,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "c968fc084fd15b462340737e4bc7db392ff9a826c52a0a2a94abf4fcbb3c87a9",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015543999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "8b3024c607a1b0021c1e984b9d015128b3750dc09935a865d47623798023d6e0",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.0162,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "7b88a641120986b04e88aef959af34dd1e12fcda50361ac60a41669ca694d806",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014905999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "0c323af07123922c03d8bbf9c2e08102cf4d5ad6e2908c80e8ea055172127b9e",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014918999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "c86ad9746ba817f0d89ee4256429066e27b4d750c4cefb6e3b1ba29cd3f34e6b",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015055999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "67e15df1a629be40cbbfb930ced4b100d8d903d75cbd8f5ed6058b7d151a8721",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015549999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "e382d5c776395975fd2166325101f0c439bf184ab196af1d32eb0680b222775e",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016202,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "08fb2f33b3c97f4cd3ced5a0af61ae642937484b73a3e8e2758cac674e91ad1c",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014911999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "25f3956c492c7f2279c51ec8237195134a27caa5b12d5ca4265ef79ebc0ea962",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014926,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "93917a0c36e29eba571419b306c83cca465659a4f5071c8dee229a6a0f570b9f",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ]
+      },
+      "predicted_train_kl": 0.015063,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "acd4f80c438451fea47f72b235620b31069edd32158dacd761af1b539d0b9a1b",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015557,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "75941949ba581245946d252e798e968d03b53ffa7e9ce141ef586d20f4970181",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016205999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "77cfcbf1504b3e5a007264ae72878c3679b7dcc316046231edb06df6d361dbb9",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014927,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "bebf9ef7048bd11c51381f556936159356017d64ea9827bb1946e9d49b1514eb",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q4_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.6": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014937,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "4b2a4750f42f95fe985fd511098450befdf68b5264dba486a83c6d03fabc5833",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ]
+      },
+      "predicted_train_kl": 0.015064000000000001,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "0022a98e29725ff8452615541410ea61a27b37bdd55ed6decfa8ae0dc26c6578",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015558,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "c556b91497cb8e7fdba9991859a7208af8ea00012e393df9afdf0777c2d27a2e",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016207,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "0ec39bb4f20b3084453f967f78d71c65360a8a34b9bc5655f757ba3e8f38c2d2",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q4_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014931,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "395603afc64ff8e7863681e225af16a1c0733cd206f52f923cc960adad75e83f",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q4_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.4": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014995999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "d04563e40e897a60df222b8bac01d32a930271b77cae949f12727e5ef54e3c5f",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q6_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.1": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015066,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "f725b710026e7c1e7405643698d2aff27930705b828cc608e59d458e49dee5a1",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015562,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "c9cd91df85f55c33f4e018fb93ef1d253adebccd181bb0fa6bbc66e26a8c6ed6",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016214000000000003,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "37806941a89559b0d322eaa79626ac3551824c2e2c5bcbcfa3f42d1e0f0261b8",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014932999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "c97b67b018d484784f5553b5383ddfb6b0d76325d77f277b7222515df2d667ec",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q4_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.7": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015007,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "b9c910e79c1adccd8b4128fcdc63fe764b58c4a6a9196c14231e8ebc24411394",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ]
+      },
+      "predicted_train_kl": 0.015068,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "323fa62d5788910fa9ca086b5044b685ab53ffac924cddc6cfe964438ba9cc1c",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015564,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "af40d81f3494c1af9576933aa9bd017d9cae5d9770d89efd6e748e85277b7b59",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016220000000000002,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "35e4dc40ce967a258b07ed31f4ceae0a20ddf180fcce6d2f0439e9a2da2079a6",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014936999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "ff8fc1b2c7f82706baf31c241f34312e6a2df8d15f4e4c4f9ddf341029ca958d",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q4_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.20": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015052,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "66c05a8454889d3240865b1881a07808365ba66f5ec614cdf7d239454e41b3db",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q6_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q4_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.1": [
+          "q5_k",
+          "q6_k"
+        ],
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.9": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.01507,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    },
+    {
+      "map_id": "fd6327d235692bc2db207e4c122687c3ebcf083c9d33a9c07a1a05cd6fd3ff6d",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q4_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1356416032,
+      "estimated_bytes_saved": 11698176,
+      "changes": {
+        "blk.17": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015567999999999999,
+      "prefill_ordering_signal_ms": {
+        "short": 28.473860000000116,
+        "long": 490.05910999999946
+      }
+    },
+    {
+      "map_id": "eea2b8e526faa72753da3931f2eee458e94c9b82debbed3175328b188b6a08cc",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1350566944,
+      "estimated_bytes_saved": 17547264,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.016221000000000003,
+      "prefill_ordering_signal_ms": {
+        "short": 42.71079000000017,
+        "long": 735.0886649999992
+      }
+    },
+    {
+      "map_id": "76842ce03da269d6f2f33c88b341604ba45f032518e349598a05a4f881b11163",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q5_k",
+        "blk.16": "q4_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.15": [
+          "q4_k",
+          "q5_k"
+        ],
+        "blk.16": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.014937999999999998,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "4e3b5366316f5e99df9a57e9a36e75a1ca1976ab3af33803c91b8828d203b74d",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q5_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q5_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q5_k",
+        "blk.3": "q4_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362265120,
+      "estimated_bytes_saved": 5849088,
+      "changes": {
+        "blk.3": [
+          "q5_k",
+          "q4_k"
+        ]
+      },
+      "predicted_train_kl": 0.015061,
+      "prefill_ordering_signal_ms": {
+        "short": 14.236930000000058,
+        "long": 245.02955499999973
+      }
+    },
+    {
+      "map_id": "df5244cdaa82c828353e49e8f38d2f8c9f767f3728e1ce0ada785164b9ab5e87",
+      "unit_map": {
+        "blk.0": "q5_k",
+        "blk.1": "q5_k",
+        "blk.10": "q4_k",
+        "blk.11": "q4_k",
+        "blk.12": "q4_k",
+        "blk.13": "q4_k",
+        "blk.14": "q4_k",
+        "blk.15": "q4_k",
+        "blk.16": "q5_k",
+        "blk.17": "q5_k",
+        "blk.18": "q4_k",
+        "blk.19": "q5_k",
+        "blk.2": "q5_k",
+        "blk.20": "q5_k",
+        "blk.21": "q5_k",
+        "blk.22": "q5_k",
+        "blk.23": "q5_k",
+        "blk.24": "q5_k",
+        "blk.25": "q5_k",
+        "blk.26": "q5_k",
+        "blk.27": "q6_k",
+        "blk.3": "q5_k",
+        "blk.4": "q5_k",
+        "blk.5": "q5_k",
+        "blk.6": "q5_k",
+        "blk.7": "q5_k",
+        "blk.8": "q4_k",
+        "blk.9": "q5_k"
+      },
+      "encoded_file_bytes": 1362630688,
+      "estimated_bytes_saved": 5483520,
+      "changes": {
+        "blk.11": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.18": [
+          "q5_k",
+          "q4_k"
+        ],
+        "blk.27": [
+          "q5_k",
+          "q6_k"
+        ]
+      },
+      "predicted_train_kl": 0.01507,
+      "prefill_ordering_signal_ms": {
+        "short": 33.54647250000015,
+        "long": 500.69894749999935
+      }
+    }
+  ],
+  "orders": {
+    "quality": [
+      "90faedace231e54f1a764838079ada9c61af59f3d56e5f1080f6b1a99ba41d77",
+      "156261edacb42f69044fc812ded2570a59a906a32574e154a097adb9faeb26b0",
+      "27163ed2a19aef282cf62d6ab2e932b3ebfba6614b68e47f4a9f82722de7e7e7",
+      "b1762e822851c61fa73ad60c5ee7291eea7f022146d0ad2781f88362747219db",
+      "e4b36fd801634be8723c63024e91508ad23080b2a07041f02df9017f4d99215d"
+    ],
+    "guided": [
+      "90faedace231e54f1a764838079ada9c61af59f3d56e5f1080f6b1a99ba41d77",
+      "156261edacb42f69044fc812ded2570a59a906a32574e154a097adb9faeb26b0",
+      "b1762e822851c61fa73ad60c5ee7291eea7f022146d0ad2781f88362747219db",
+      "27163ed2a19aef282cf62d6ab2e932b3ebfba6614b68e47f4a9f82722de7e7e7",
+      "e4b36fd801634be8723c63024e91508ad23080b2a07041f02df9017f4d99215d"
+    ]
+  },
+  "legal_count": 7799
+}
