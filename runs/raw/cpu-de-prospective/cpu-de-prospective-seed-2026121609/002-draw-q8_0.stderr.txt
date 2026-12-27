@@ -1,0 +1,172 @@
+0.00.078.175 I cmn  common_fit_a: fitting params to device memory ...
+0.00.078.189 I cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.078.931 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.419.210 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.00.419.224 I common_memory_breakdown_print: |   - Host               |                 2169 =  1801 +      56 +     312                |
+0.00.484.464 I common_params_fit_impl: projected to use 2169 MiB of host memory vs. 15662 MiB of total host memory
+0.00.484.472 I common_params_fit_impl: will leave 13493 >= 1024 MiB of system memory, no changes needed
+0.00.484.477 I common_fit_params: successfully fit params to free device memory
+0.00.484.831 I common_fit_params: fitting params to free memory took 0.41 seconds
+0.00.544.632 I llama_model_loader: loaded meta data with 26 key-value pairs and 339 tensors from C:\Users\tselo\Desktop\Selected_Topics_Papers\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\runs\raw\m1-foundation\2026-12-01T17-48-30.103558+00-00\q8_0.gguf (version GGUF V3 (latest))
+0.00.544.672 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.544.677 I llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+0.00.544.678 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.544.680 I llama_model_loader: - kv   2:                               general.name str              = qwen2.5-1.5b-instruct
+0.00.544.681 I llama_model_loader: - kv   3:                            general.version str              = v0.1
+0.00.544.683 I llama_model_loader: - kv   4:                           general.finetune str              = qwen2.5-1.5b-instruct
+0.00.544.684 I llama_model_loader: - kv   5:                         general.size_label str              = 1.8B
+0.00.544.686 I llama_model_loader: - kv   6:                          qwen2.block_count u32              = 28
+0.00.544.686 I llama_model_loader: - kv   7:                       qwen2.context_length u32              = 8192
+0.00.544.687 I llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 1536
+0.00.544.688 I llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 8960
+0.00.544.688 I llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 12
+0.00.544.689 I llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 2
+0.00.544.697 I llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+0.00.544.700 I llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.544.702 I llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+0.00.544.703 I llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = qwen2
+0.00.544.711 I llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.544.715 I llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.544.721 I llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.544.722 I llama_model_loader: - kv  19:                tokenizer.ggml.eos_token_id u32              = 151645
+0.00.544.723 I llama_model_loader: - kv  20:            tokenizer.ggml.padding_token_id u32              = 151643
+0.00.544.725 I llama_model_loader: - kv  21:                tokenizer.ggml.bos_token_id u32              = 151643
+0.00.544.726 I llama_model_loader: - kv  22:               tokenizer.ggml.add_bos_token bool             = false
+0.00.544.732 I llama_model_loader: - kv  23:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+0.00.544.733 I llama_model_loader: - kv  24:               general.quantization_version u32              = 2
+0.00.544.734 I llama_model_loader: - kv  25:                          general.file_type u32              = 15
+0.00.544.736 I llama_model_loader: - type  f32:  141 tensors
+0.00.544.737 I llama_model_loader: - type q8_0:  198 tensors
+0.00.544.739 I print_info: file format = GGUF V3 (latest)
+0.00.544.740 I print_info: file type   = Q4_K - Medium
+0.00.544.742 I print_info: file size   = 1.76 GiB (8.50 BPW) 
+0.00.712.465 I load: 0 unused tokens
+0.00.746.752 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.760.024 I load: printing all EOG tokens:
+0.00.760.031 I load:   - 128247 ('</s>')
+0.00.760.032 I load:   - 151643 ('<|endoftext|>')
+0.00.760.032 I load:   - 151645 ('<|im_end|>')
+0.00.760.033 I load:   - 151662 ('<|fim_pad|>')
+0.00.760.034 I load:   - 151663 ('<|repo_name|>')
+0.00.760.034 I load:   - 151664 ('<|file_sep|>')
+0.00.760.374 I load: special tokens cache size = 23
+0.00.784.844 I load: token to piece cache size = 0.9310 MB
+0.00.784.866 I print_info: arch                  = qwen2
+0.00.784.867 I print_info: vocab_only            = 0
+0.00.784.867 I print_info: no_alloc              = 0
+0.00.784.868 I print_info: n_ctx_train           = 8192
+0.00.784.869 I print_info: n_embd_inp            = 1536
+0.00.784.869 I print_info: n_embd                = 1536
+0.00.784.870 I print_info: n_embd_out            = 1536
+0.00.784.870 I print_info: n_layer               = 28
+0.00.784.871 I print_info: n_layer_all           = 28
+0.00.784.886 I print_info: n_head                = 12
+0.00.784.889 I print_info: n_head_kv             = 2
+0.00.784.889 I print_info: n_rot                 = 128
+0.00.784.890 I print_info: n_swa                 = 0
+0.00.784.890 I print_info: is_swa_any            = 0
+0.00.784.891 I print_info: non_causal_type       = 0
+0.00.784.891 I print_info: n_embd_head_k         = 128
+0.00.784.892 I print_info: n_embd_head_v         = 128
+0.00.784.894 I print_info: n_gqa                 = 6
+0.00.784.896 I print_info: n_embd_k_gqa          = 256
+0.00.784.897 I print_info: n_embd_v_gqa          = 256
+0.00.784.899 I print_info: f_norm_eps            = 0.0e+00
+0.00.784.900 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.784.901 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.784.901 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.784.902 I print_info: f_logit_scale         = 0.0e+00
+0.00.784.902 I print_info: f_attn_scale          = 0.0e+00
+0.00.784.903 I print_info: f_attn_value_scale    = 0.0000
+0.00.784.905 I print_info: n_ff                  = 8960
+0.00.784.906 I print_info: n_expert              = 0
+0.00.784.906 I print_info: n_expert_used         = 0
+0.00.784.906 I print_info: n_expert_groups       = 0
+0.00.784.907 I print_info: n_group_used          = 0
+0.00.784.907 I print_info: causal attn           = 1
+0.00.784.908 I print_info: pooling type          = -1
+0.00.784.909 I print_info: rope type             = 2
+0.00.784.909 I print_info: rope scaling          = linear
+0.00.784.910 I print_info: freq_base_train       = 1000000.0
+0.00.784.912 I print_info: freq_scale_train      = 1
+0.00.784.912 I print_info: n_ctx_orig_yarn       = 8192
+0.00.784.913 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.784.914 I print_info: rope_finetuned        = unknown
+0.00.784.915 I print_info: model type            = 1.5B
+0.00.784.917 I print_info: model params          = 1.78 B
+0.00.784.917 I print_info: general.name          = qwen2.5-1.5b-instruct
+0.00.784.918 I print_info: vocab type            = BPE
+0.00.784.919 I print_info: n_vocab               = 151936
+0.00.784.919 I print_info: n_merges              = 151387
+0.00.784.920 I print_info: BOS token             = 151643 '<|endoftext|>'
+0.00.784.921 I print_info: EOS token             = 151645 '<|im_end|>'
+0.00.784.921 I print_info: EOT token             = 151645 '<|im_end|>'
+0.00.784.922 I print_info: PAD token             = 151643 '<|endoftext|>'
+0.00.784.923 I print_info: LF token              = 198 'Ċ'
+0.00.784.923 I print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+0.00.784.924 I print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+0.00.784.924 I print_info: FIM MID token         = 151660 '<|fim_middle|>'
+0.00.784.925 I print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+0.00.784.925 I print_info: FIM REP token         = 151663 '<|repo_name|>'
+0.00.784.926 I print_info: FIM SEP token         = 151664 '<|file_sep|>'
+0.00.784.927 I print_info: EOG token             = 128247 '</s>'
+0.00.784.927 I print_info: EOG token             = 151643 '<|endoftext|>'
+0.00.784.928 I print_info: EOG token             = 151645 '<|im_end|>'
+0.00.784.928 I print_info: EOG token             = 151662 '<|fim_pad|>'
+0.00.784.929 I print_info: EOG token             = 151663 '<|repo_name|>'
+0.00.784.929 I print_info: EOG token             = 151664 '<|file_sep|>'
+0.00.784.930 I print_info: max token length      = 256
+0.00.784.932 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.983.907 I load_tensors: offloading 0 repeating layers to GPU
+0.00.983.921 I load_tensors: offloaded 0/29 layers to GPU
+0.00.983.936 I load_tensors:   CPU_Mapped model buffer size =  1801.09 MiB
+............................................................................
+0.00.990.789 I cmn  common_init_: added </s> logit bias = -inf
+0.00.990.986 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.00.990.991 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.00.990.993 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+0.00.990.994 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+0.00.990.995 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+0.00.993.809 I llama_context: constructing llama_context
+0.00.993.835 I llama_context: n_seq_max             = 4
+0.00.993.836 I llama_context: n_ctx                 = 2048
+0.00.993.837 I llama_context: n_ctx_seq             = 512
+0.00.993.837 I llama_context: n_batch               = 2048
+0.00.993.838 I llama_context: n_ubatch              = 512
+0.00.993.839 I llama_context: causal_attn           = 1
+0.00.993.840 I llama_context: flash_attn            = auto
+0.00.993.841 I llama_context: kv_unified            = false
+0.00.993.846 I llama_context: freq_base             = 1000000.0
+0.00.993.848 I llama_context: freq_scale            = 1
+0.00.993.849 I llama_context: n_rs_seq              = 0
+0.00.993.850 I llama_context: rs_replay             = false
+0.00.993.850 I llama_context: n_outputs_max         = 2048
+0.00.993.851 I llama_context: n_outputs_max_per_seq = 1
+0.00.993.852 I llama_context: n_ctx_seq (512) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+0.00.994.773 I llama_context:        CPU  output buffer size =     2.32 MiB
+0.01.009.766 I llama_kv_cache:        CPU KV buffer size =    56.00 MiB
+0.01.009.787 I llama_kv_cache: size =   56.00 MiB (   512 cells,  28 layers,  4/4 seqs), K (f16):   28.00 MiB, V (f16):   28.00 MiB
+0.01.009.807 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+0.01.009.808 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+0.01.009.824 I sched_reserve: reserving ...
+0.01.012.267 I resolve_fused_ops: Flash Attention enabled
+0.01.012.275 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.01.012.990 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.01.013.639 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.01.014.394 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.01.017.012 I sched_reserve:        CPU compute buffer size =   312.27 MiB
+0.01.017.022 I sched_reserve: graph: nodes = 1017, splits = 1, input objects = 4, input tensors = 9
+0.01.017.024 I sched_reserve: reserve took 7.20 ms, sched copies = 1
+0.01.017.082 I cmn          init: llama threadpool init, n_threads = 8
+0.01.017.318 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.01.318.695 I 
+0.01.318.761 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.338.426 I kl_divergence: computing over 20 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.15.232.451 I kl_divergence: 13.89 seconds per pass - ETA 1.14.860.933 I llama_perf_context_print:        load time =     773.58 ms
+1.14.860.936 I llama_perf_context_print: prompt eval time =   57024.28 ms / 10240 tokens (    5.57 ms per token,   179.57 tokens per second)
+1.14.860.939 I llama_perf_context_print:        eval time =       0.00 ms /     1 runs   (    0.00 ms per token,      inf tokens per second)
+1.14.860.940 I llama_perf_context_print:       total time =   73542.58 ms / 10241 tokens
+1.14.860.941 I llama_perf_context_print:    graphs reused =         10
+1.14.860.942 I llama_perf_context_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+1.14.860.981 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+1.14.860.982 I common_memory_breakdown_print: |   - Host               |                 2169 =  1801 +      56 +     312                |
