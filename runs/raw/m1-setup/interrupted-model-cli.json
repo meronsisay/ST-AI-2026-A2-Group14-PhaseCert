@@ -1,0 +1,158 @@
+{
+  "started_at": "2026-12-01T17:29:53.078422+00:00",
+  "invocation": [
+    "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\python.exe",
+    "tools/prepare.py",
+    "tools/llama.cpp/b12900/release.json"
+  ],
+  "config": {
+    "threads": 8,
+    "formats": [
+      "q4_k",
+      "q5_k",
+      "q6_k",
+      "q8_0"
+    ],
+    "packing": {
+      "base_type": "Q4_K_M",
+      "base_format": "q4_k",
+      "pure": true,
+      "token_embedding_type": "q8_0",
+      "output_tensor_type": "q8_0"
+    },
+    "matrix_types": [
+      "attn_q",
+      "attn_k",
+      "attn_v",
+      "attn_output",
+      "ffn_gate",
+      "ffn_up",
+      "ffn_down"
+    ],
+    "depth_groups": 4,
+    "workloads": {
+      "prompts": [
+        128,
+        1024
+      ],
+      "n_gen": 64,
+      "reps": 10,
+      "warmup": 2
+    },
+    "quality": {
+      "context": 512,
+      "train_chunks": 20,
+      "test_chunks": 20
+    },
+    "limits": {
+      "memory_bytes": null,
+      "ttft_ms": null,
+      "tpot_ms": null
+    },
+    "runtime": {
+      "path": "tools/llama.cpp/b12900",
+      "build": "b12900",
+      "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip",
+      "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc"
+    }
+  },
+  "versions": {
+    "python": "3.10.9",
+    "gguf": "0.19.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "psutil": "7.2.2",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1",
+    "huggingface_hub": "2.5.0"
+  },
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "ram_bytes": 16423702528,
+    "ac_power": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-quantize.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:29:53.151666+00:00",
+      "stdout": "runs\\raw\\m1-setup\\000-help-quantize.stdout.txt",
+      "stderr": "runs\\raw\\m1-setup\\000-help-quantize.stderr.txt",
+      "pid": 21696,
+      "exit_code": 1,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:29:53.186801+00:00",
+      "wall_seconds": 0.033251900000323076
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-perplexity.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:29:53.189804+00:00",
+      "stdout": "runs\\raw\\m1-setup\\001-help-perplexity.stdout.txt",
+      "stderr": "runs\\raw\\m1-setup\\001-help-perplexity.stderr.txt",
+      "pid": 2172,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:29:53.241283+00:00",
+      "wall_seconds": 0.049508899999636924
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\tools\\llama.cpp\\b12900\\llama-bench.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:29:53.244283+00:00",
+      "stdout": "runs\\raw\\m1-setup\\002-help-bench.stdout.txt",
+      "stderr": "runs\\raw\\m1-setup\\002-help-bench.stderr.txt",
+      "pid": 9340,
+      "exit_code": 0,
+      "peak_working_set_bytes": null,
+      "finished_at": "2026-12-01T17:29:53.324775+00:00",
+      "wall_seconds": 0.07762879999972938
+    },
+    {
+      "argv": [
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\.venv\\Scripts\\hf.exe",
+        "download",
+        "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "qwen2.5-1.5b-instruct-fp16.gguf",
+        "--revision",
+        "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "--local-dir",
+        "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude\\models"
+      ],
+      "cwd": "C:\\Users\\tselo\\Desktop\\Selected_Topics_Papers\\ST-AI-2026-A2-Group14-PhaseAwareMPQ-claude",
+      "started_at": "2026-12-01T17:29:57.968255+00:00"
+    }
+  ],
+  "steps": {
+    "runtime_help_gate": 0.181713899999977
+  },
+  "updated_at": "2026-12-01T17:29:57.968255+00:00",
+  "release": {
+    "commit": "441d0459869d534e94919e61c2193b4b7e8ef4a4",
+    "build": "b12900",
+    "published_at": "2026-12-01T14:18:39Z",
+    "archive": "tools\\llama.cpp\\b12900\\llama-b12900-bin-win-cpu-x64.zip",
+    "sha256": "a42bf47b04636cc41a7bde6f3c8da2ce42435d8d8f5403123dc172aaf64316cc",
+    "path": "tools\\llama.cpp\\b12900",
+    "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12900/llama-b12900-bin-win-cpu-x64.zip"
+  },
+  "runtime_capabilities": {
+    "tensor_type": true,
+    "kl_divergence_base": true,
+    "kl_divergence": true,
+    "depth_option": "--n-depth",
+    "no_warmup": true
+  }
+}
