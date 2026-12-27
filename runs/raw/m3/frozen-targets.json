@@ -1,0 +1,42 @@
+{
+  "latency": {
+    "short": {
+      "ttft_ms": 447.058225,
+      "tpot_ms": 57.77338611111111
+    },
+    "long": {
+      "ttft_ms": 2862.893225,
+      "tpot_ms": 61.07972103174603
+    }
+  },
+  "peak_commit_bytes": 1722191872,
+  "packed_file_bytes_cap": 1403208736,
+  "train_kl": 0.014023,
+  "uniform_visits": [
+    "uniform-1",
+    "uniform-2"
+  ],
+  "rule": {
+    "uniform": "q5_k",
+    "uniform_visits": 2,
+    "start_visits": 2,
+    "memory_headroom_bytes": 67108864,
+    "packed_tolerance_bytes": 4194304,
+    "quality_tolerance_kl": 0.003,
+    "candidate_pool": 48,
+    "evaluations_per_arm": 6,
+    "decode_probes": 3,
+    "allocation_retry": "up to three 32 MiB packed-budget reductions if either start visit exceeds the measured commit cap",
+    "same_prompt_relative_spread_limit": 0.2,
+    "reference_drift_flag": 0.1,
+    "target_rule": "maximum of two uniform Q5_K visit means for each latency metric",
+    "memory_rule": "maximum live lifetime commit across two uniform Q5_K visits plus 64 MiB",
+    "quality_rule": "measured uniform TRAIN KL plus 0.003",
+    "packed_budget_rule": "uniform Q5_K file bytes, including the fixed tensors and GGUF overhead once",
+    "violation_rule": "the same metric must exceed its target on both starting visits",
+    "retry": "one retry of a failed instrument/invalid power or sleep receipt. No valid slow sample is dropped",
+    "repeatability": "flag pair spread above 20% of their mean for either repeat of a prompt; a flagged candidate cannot pass",
+    "drift": "fresh same-start references bracket each paired round. Flag >10% change, retain raw results and disclose drift"
+  },
+  "frozen_at": "2026-12-05T18:53:06.485532+00:00"
+}
