@@ -2,16 +2,6 @@
 
 PhaseCert studies mixed-precision LLM quantization on a CPU. PhaseCert-DE uses a custom discrete Differential Evolution search to minimize a TRAIN KL proxy under a packed-byte cap. SciPy/HiGHS is the independent exact reference for the surrogate and drove the original P1–P5 sign-off. PhaseCert computes byte and quality costs, packs verified maps and checks observed memory feasibility. M1 and M2 profiled matrix-type × depth-group units and reported one-sided bounds on benchmark means. M3 compared two orderings of paired unit changes using request-level latency means for acceptance. That run found no latency-feasible repair within its budget. Held-out P6 remains pending.
 
-## Group Member Roster & Contribution Matrix
-
-| No. | Full Student Name | Student ID | Assigned Task / Focus Area | Contrib. (%) |
-| --- | --- | --- | --- | --- |
-| 1 | Betanya Addisalem | UGR/8996/15 | Prepared the pinned Windows setup and dataset loaders, verified the original and expanded validation panels | 20% |
-| 2 | Bethlehem Woldekidan | UGR/1866/15 | Measured CPU timing, resident memory and process commit, and verified the packed OpenVINO GPTQ backend. | 20% |
-| 3 | Meron Sisay | UGR/0752/15 | Built the custom discrete DE allocator and the independent MILP comparator, and verified the activation-sensitivity control, packing and memory acceptance logic. | 20% |
-| 4 | Tsega Ephrem | UGR/7925/15 | Verified the profiling and run provenance and the 588 profile records, and prepared the 840 prospective optimizer traces. | 20% |
-| 5 | Tselot Million | UGR/0522/15 | Verified the matched-size KL ablation, paired statistics, three-budget and robustness results and Q5_K diagnostics, and reconciled the evidence with the paper's tables. | 20% |
-
 ## Setup on Windows PowerShell
 
 ```powershell
